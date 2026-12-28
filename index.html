@@ -1,0 +1,3745 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sualxana — 9 və 11-ci Sinif İmtahan Arxivi və Qeydlər</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (SQUARE EDITORIAL ARCHIVE)
+       ========================================================================== */
+    :root {
+      --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --bg-canvas: #f3f2ee;
+      --bg-surface: #fcfcfa;
+      --bg-surface-subtle: #e9e7e0;
+      --bg-surface-hover: #dedad0;
+      --bg-accent-soft: #e2e8f2;
+      --bg-accent-soft-hover: #d1dbe9;
+      --bg-emerald-soft: #e1efe8;
+      --bg-amber-soft: #f5ebd6;
+      --bg-rose-soft: #f6e2e4;
+
+      --text-primary: #141413;
+      --text-secondary: #3f3e3a;
+      --text-muted: #68665f;
+      --text-accent: #133b7a;
+      --text-emerald: #145338;
+      --text-amber: #784208;
+      --text-rose: #8a1722;
+
+      --border-subtle: #c8c4b8;
+      --border-strong: #141413;
+      --border-accent: #133b7a;
+
+      --accent-primary: #141413;
+      --accent-primary-hover: #2b2a27;
+      --accent-secondary: #133b7a;
+      --accent-contrast: #fcfcfa;
+
+      --shadow-xs: none;
+      --shadow-sm: 3px 3px 0px #141413;
+      --shadow-md: 4px 4px 0px #141413;
+      --shadow-lg: 8px 8px 0px #141413;
+
+      --radius-sm: 0px;
+      --radius-md: 0px;
+      --radius-lg: 0px;
+      --radius-xl: 0px;
+      --radius-pill: 0px;
+
+      --transition-fast: 110ms linear;
+      --transition-base: 140ms linear;
+      --header-height: 62px;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0e0f11;
+      --bg-surface: #15171a;
+      --bg-surface-subtle: #1d2024;
+      --bg-surface-hover: #262a30;
+      --bg-accent-soft: #1a283d;
+      --bg-accent-soft-hover: #223552;
+      --bg-emerald-soft: #142b22;
+      --bg-amber-soft: #2e2311;
+      --bg-rose-soft: #301619;
+
+      --text-primary: #f2f1ed;
+      --text-secondary: #c9c7c0;
+      --text-muted: #8e8c84;
+      --text-accent: #7cb0ff;
+      --text-emerald: #68d3a3;
+      --text-amber: #f3bd59;
+      --text-rose: #ff7e8a;
+
+      --border-subtle: #2e333b;
+      --border-strong: #f2f1ed;
+      --border-accent: #7cb0ff;
+
+      --accent-primary: #f2f1ed;
+      --accent-primary-hover: #d8d6cf;
+      --accent-secondary: #7cb0ff;
+      --accent-contrast: #0e0f11;
+
+      --shadow-xs: none;
+      --shadow-sm: 3px 3px 0px #000000;
+      --shadow-md: 4px 4px 0px #000000;
+      --shadow-lg: 8px 8px 0px #000000;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0px;
+    }
+
+    html {
+      scroll-behavior: auto;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color var(--transition-base), color var(--transition-base);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      border-radius: 0px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--border-strong);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-strong);
+      transition: background-color var(--transition-base), border-color var(--transition-base);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 5px 8px 5px 2px;
+      border: 1px solid transparent;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .brand-link:hover {
+      background-color: var(--bg-surface-subtle);
+      border-color: var(--border-subtle);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      background-color: var(--accent-primary);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent-contrast);
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-pill-btn:hover {
+      background-color: var(--bg-surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .nav-pill-btn.active {
+      color: var(--accent-contrast);
+      background-color: var(--accent-primary);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       4. MAIN LAYOUT & BREADCRUMB BAR
+       ========================================================================== */
+    .main-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 8px 12px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .breadcrumb-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .breadcrumb-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .breadcrumb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .breadcrumb-sep {
+      color: var(--text-muted);
+      padding: 0 4px;
+      user-select: none;
+    }
+
+    .breadcrumb-link {
+      padding: 3px 6px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .breadcrumb-link:hover:not(:disabled) {
+      color: var(--text-primary);
+      background-color: var(--bg-surface-subtle);
+      border-color: var(--border-subtle);
+    }
+
+    .breadcrumb-link.current {
+      color: var(--text-primary);
+      font-weight: 700;
+      background-color: var(--bg-surface-subtle);
+      border-color: var(--border-subtle);
+      cursor: default;
+    }
+
+    .back-step-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .back-step-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       5. HERO & SECTION HEADINGS
+       ========================================================================== */
+    .hero-block {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      padding: 24px 26px;
+      margin-bottom: 26px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 700;
+      margin-bottom: 10px;
+      max-width: 820px;
+    }
+
+    .hero-subtitle {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      max-width: 760px;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px 5px 0;
+      margin-right: 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .stat-chip strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .view-header {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .view-title {
+      font-size: clamp(20px, 2.5vw, 25px);
+      font-weight: 700;
+    }
+
+    .view-subtitle {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       6. SECTOR, MODE, GRADE, GROUP & SUBJECT CARDS
+       ========================================================================== */
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .sector-card {
+      text-align: left;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .sector-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-md);
+      background-color: var(--bg-surface-subtle);
+    }
+
+    .sector-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .sector-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: var(--bg-accent-soft);
+      color: var(--text-accent);
+      border: 1px solid var(--border-accent);
+      margin-bottom: 10px;
+    }
+
+    .sector-card.ru .sector-badge {
+      background-color: var(--bg-emerald-soft);
+      color: var(--text-emerald);
+      border-color: var(--text-emerald);
+    }
+
+    .sector-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .sector-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .sector-arrow {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-primary);
+      flex-shrink: 0;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .sector-card:hover .sector-arrow {
+      background-color: var(--accent-primary);
+      color: var(--accent-contrast);
+    }
+
+    .sector-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .choice-card {
+      text-align: left;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .choice-card:hover {
+      transform: translate(-2px, -2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .choice-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--bg-surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .choice-tag.highlight {
+      background-color: var(--bg-accent-soft);
+      color: var(--text-accent);
+      border-color: var(--border-accent);
+    }
+
+    .choice-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .choice-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .choice-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       7. FILTER BAR & EXAM PAPER CARDS
+       ========================================================================== */
+    .filter-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, minmax(0, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 14px;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .input-control:focus,
+    .select-control:focus,
+    .textarea-control:focus {
+      outline: none;
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface);
+    }
+
+    .textarea-control {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--accent-contrast);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--bg-rose-soft);
+      color: var(--text-rose);
+      border-color: var(--text-rose);
+    }
+
+    .btn-danger-soft:hover {
+      background-color: var(--text-rose);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .papers-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+
+    .paper-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color var(--transition-fast);
+    }
+
+    .paper-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .paper-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-year {
+      background-color: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .badge-variant {
+      background-color: var(--bg-accent-soft);
+      color: var(--text-accent);
+      border-color: var(--border-accent);
+    }
+
+    .badge-booklet {
+      background-color: var(--bg-emerald-soft);
+      color: var(--text-emerald);
+      border-color: var(--text-emerald);
+    }
+
+    .badge-keys {
+      background-color: var(--bg-amber-soft);
+      color: var(--text-amber);
+      border-color: var(--text-amber);
+    }
+
+    .badge-pdf {
+      background-color: var(--bg-surface-subtle);
+      color: var(--text-secondary);
+      border-style: dashed;
+      border-color: var(--border-subtle);
+    }
+
+    .paper-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .paper-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .paper-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       8. STUDY NOTES (QEYDLƏR / КОНСПЕКТЫ)
+       ========================================================================== */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .note-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .note-card.fallback {
+      border-style: dashed;
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface);
+    }
+
+    .note-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .note-title {
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+
+    .note-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .note-keypoints {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+
+    .note-keypoints li {
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       9. ADMIN PANEL
+       ========================================================================== */
+    .admin-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .admin-tab-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab-btn {
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+    }
+
+    .admin-tab-btn.active {
+      background-color: var(--accent-primary);
+      color: var(--accent-contrast);
+      border-color: var(--border-strong);
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .admin-form-card,
+    .admin-list-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 18px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .file-upload-box {
+      border: 1px dashed var(--border-strong);
+      padding: 11px;
+      background-color: var(--bg-canvas);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .file-upload-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .admin-items-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .admin-item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-canvas);
+    }
+
+    .admin-item-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .admin-item-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       10. EMPTY STATE, TOAST & PDF MODAL VIEWER
+       ========================================================================== */
+    .empty-state {
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      padding: 32px 22px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-state-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      max-width: 380px;
+      padding: 11px 15px;
+      background-color: var(--accent-primary);
+      color: var(--accent-contrast);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      transform: translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all var(--transition-fast);
+    }
+
+    .toast-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background-color: rgba(10, 11, 13, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 960px;
+      height: min(88vh, 820px);
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-surface-subtle);
+    }
+
+    .modal-title-wrap {
+      min-width: 0;
+    }
+
+    .modal-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-subtitle {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .modal-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      flex: 1;
+      position: relative;
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background-color: #ffffff;
+    }
+
+    .pdf-canvas-viewport {
+      flex: 1;
+      overflow: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      background-color: var(--bg-canvas);
+    }
+
+    .pdf-page-canvas {
+      max-width: 100%;
+      height: auto;
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pdf-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      background-color: var(--bg-surface-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .pdf-preview-sheet {
+      margin: 20px auto;
+      width: min(720px, 100%);
+      padding: 28px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pdf-preview-sheet-header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pdf-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+
+    .no-pdf-box {
+      margin: auto;
+      max-width: 480px;
+      padding: 24px;
+      text-align: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .no-pdf-box h4 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .no-pdf-box p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE RULES
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filter-grid .field-search {
+        grid-column: 1 / -1;
+      }
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+      .card-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        padding: 0 12px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .nav-pill-label {
+        display: none;
+      }
+      .nav-pill-btn {
+        padding: 7px 10px;
+      }
+      .sector-grid,
+      .card-grid-2,
+      .card-grid-3,
+      .filter-grid,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero-block {
+        padding: 20px 16px;
+      }
+      .sector-card {
+        padding: 18px;
+      }
+      .modal-header {
+        flex-wrap: wrap;
+      }
+      .modal-toolbar {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       TOP HEADER (Minimal: Brand Logo, Admin, Theme Toggle)
+       ======================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <button type="button" class="brand-link" id="brandHomeBtn" aria-label="Sualxana Ana Səhifə">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M8 7h8"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text-group">
+          <span class="brand-name">Sualxana</span>
+          <span class="brand-sub">9 &amp; 11 İmtahan Arxivi</span>
+        </span>
+      </button>
+
+      <nav class="header-actions" aria-label="Əsas naviqasiya">
+        <button type="button" class="nav-pill-btn" id="navAdminBtn" data-route="admin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="nav-pill-label">Admin</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Rəng rejimini dəyiş" title="Rəng rejimini dəyiş">
+          <span id="themeIconSlot"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT SHELL
+       ======================================================================== -->
+  <main class="main-shell" id="appMain">
+    <div class="breadcrumb-bar" id="breadcrumbBar" aria-label="Naviqasiya yolu">
+      <div class="breadcrumb-list" id="breadcrumbList"></div>
+      <button type="button" class="back-step-btn" id="stepBackBtn" style="display: none;"></button>
+    </div>
+
+    <section id="viewContainer" aria-live="polite"></section>
+  </main>
+
+  <!-- ========================================================================
+       PDF VIEWER MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="pdfModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-title" id="pdfModalTitle">PDF</div>
+          <div class="modal-subtitle" id="pdfModalSubtitle"></div>
+        </div>
+        <div class="modal-toolbar">
+          <button type="button" class="btn btn-secondary btn-sm" id="pdfOpenTabBtn"></button>
+          <button type="button" class="btn btn-primary btn-sm" id="pdfDownloadBtn"></button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pdfCloseBtn"></button>
+        </div>
+      </div>
+      <div class="modal-body" id="pdfModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+       SUALXANA MODULAR VANILLA JAVASCRIPT ARCHITECTURE
+       ======================================================================== */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        THEME: 'sualxana_v1_theme',
+        PAPERS: 'sualxana_v2_papers',
+        NOTES: 'sualxana_v2_notes'
+      };
+
+      const SECTORS = {
+        az: {
+          id: 'az',
+          code: 'AZ',
+          name: 'Azərbaycan bölməsi',
+          shortLabel: 'Azərbaycan bölməsi',
+          badge: 'AZ Bölmə',
+          description: '9 və 11-ci sinif buraxılış və qəbul imtahanları üzrə sual kitabçaları, cavab açarları və mövzu qeydləri arxivi.',
+          meta: '9 & 11-ci sinif · Buraxılış və I–IV qruplar'
+        },
+        ru: {
+          id: 'ru',
+          code: 'RU',
+          name: 'Русский сектор',
+          shortLabel: 'Русский сектор',
+          badge: 'RU Сектор',
+          description: 'Архив экзаменационных буклетов, ключей ответов и конспектов для 9 и 11 классов русского сектора: выпускной экзамен и I–IV группы.',
+          meta: '9 и 11 классы · Выпускной и I–IV группы'
+        }
+      };
+
+      const GRADES = {
+        '9': {
+          id: '9',
+          azLabel: '9-cu sinif',
+          ruLabel: '9 класс',
+          azDesc: '9-cu sinif buraxılış imtahanı üzrə sual kitabçaları, cavab açarları və mövzu qeydləri.',
+          ruDesc: 'Материалы выпускного экзамена 9 класса: буклеты вопросов, ключи ответов и конспекты.'
+        },
+        '11': {
+          id: '11',
+          azLabel: '11-ci sinif',
+          ruLabel: '11 класс',
+          azDesc: '11-ci sinif buraxılış imtahanı və I–IV ixtisas qrupları üzrə qəbul materialları.',
+          ruDesc: 'Материалы выпускного экзамена 11 класса и приемных экзаменов по I–IV группам.'
+        }
+      };
+
+      const GROUPS = {
+        BURAXILIS: {
+          id: 'BURAXILIS',
+          azTitle: 'Buraxılış imtahanı',
+          ruTitle: 'Выпускной экзамен',
+          grades: ['9', '11'],
+          azDesc: 'Buraxılış imtahanı fənləri və dillər (Azərbaycan dili, Riyaziyyat, Rus dili, İngilis dili, Alman dili, Fransız dili).',
+          ruDesc: 'Обязательные предметы выпускного экзамена и языки (Русский язык, Математика, Азербайджанский язык, Английский, Немецкий, Французский).'
+        },
+        GROUP_1: {
+          id: 'GROUP_1',
+          azTitle: 'I qrup',
+          ruTitle: 'I группа',
+          grades: ['11'],
+          azDesc: 'Riyaziyyat, Fizika, Kimya (RK) və İnformatika (Rİ) fənləri üzrə materiallar.',
+          ruDesc: 'Материалы по математике, физике, химии (RK) и информатике (Rİ).'
+        },
+        GROUP_2: {
+          id: 'GROUP_2',
+          azTitle: 'II qrup',
+          ruTitle: 'II группа',
+          grades: ['11'],
+          azDesc: 'Riyaziyyat, Coğrafiya, Azərbaycan tarixi və Ümumi tarix fənləri üzrə materiallar.',
+          ruDesc: 'Материалы по математике, географии, истории Азербайджана и всеобщей истории.'
+        },
+        GROUP_3: {
+          id: 'GROUP_3',
+          azTitle: 'III qrup',
+          ruTitle: 'III группа',
+          grades: ['11'],
+          azDesc: 'Ana dili, Azərbaycan tarixi, Ümumi tarix, Ədəbiyyat (DT) və Coğrafiya (TC) fənləri.',
+          ruDesc: 'Родной язык, история Азербайджана, всеобщая история, литература (DT) и география (TC).'
+        },
+        GROUP_4: {
+          id: 'GROUP_4',
+          azTitle: 'IV qrup',
+          ruTitle: 'IV группа',
+          grades: ['11'],
+          azDesc: 'Biologiya, Kimya və Fizika fənləri üzrə qəbul imtahanı materialları.',
+          ruDesc: 'Материалы по биологии, химии и физике.'
+        }
+      };
+
+      const SUBJECT_CATALOG = {
+        az_dili: { id: 'az_dili', az: 'Azərbaycan dili', ru: 'Азербайджанский язык' },
+        rus_dili: { id: 'rus_dili', az: 'Rus dili', ru: 'Русский язык' },
+        riyaziyyat: { id: 'riyaziyyat', az: 'Riyaziyyat', ru: 'Математика' },
+        ingilis_dili: { id: 'ingilis_dili', az: 'İngilis dili', ru: 'Английский язык' },
+        alman_dili: { id: 'alman_dili', az: 'Alman dili', ru: 'Немецкий язык' },
+        fransiz_dili: { id: 'fransiz_dili', az: 'Fransız dili', ru: 'Французский язык' },
+        fizika: { id: 'fizika', az: 'Fizika', ru: 'Физика' },
+        kimya_rk: { id: 'kimya_rk', az: 'Kimya (RK)', ru: 'Химия (RK)' },
+        informatika_ri: { id: 'informatika_ri', az: 'İnformatika (Rİ)', ru: 'Информатика (Rİ)' },
+        cografiya: { id: 'cografiya', az: 'Coğrafiya', ru: 'География' },
+        az_tarixi: { id: 'az_tarixi', az: 'Azərbaycan tarixi', ru: 'История Азербайджана' },
+        umumi_tarix: { id: 'umumi_tarix', az: 'Ümumi tarix', ru: 'Всеобщая история' },
+        ana_dili_az: { id: 'ana_dili_az', az: 'Ana dili (Azərbaycan dili)', ru: 'Родной язык (Азербайджанский язык)' },
+        ana_dili_ru: { id: 'ana_dili_ru', az: 'Ana dili (Русский язык)', ru: 'Родной язык (Русский язык)' },
+        edebiyyat_dt: { id: 'edebiyyat_dt', az: 'Ədəbiyyat (DT)', ru: 'Литература (DT)' },
+        cografiya_tc: { id: 'cografiya_tc', az: 'Coğrafiya (TC)', ru: 'География (TC)' },
+        biologiya: { id: 'biologiya', az: 'Biologiya', ru: 'Биология' },
+        kimya: { id: 'kimya', az: 'Kimya', ru: 'Химия' }
+      };
+
+      /* ======================================================================
+         SECTOR LANGUAGE & CURRICULUM HELPERS
+         ====================================================================== */
+      function isRuSector(sector) {
+        return sector === 'ru';
+      }
+
+      function normalizeGrade(grade) {
+        if (grade === 'IX') return '9';
+        if (grade === 'XI') return '11';
+        return grade === '11' ? '11' : '9';
+      }
+
+      function getGradeLabel(gradeKey, sector) {
+        const norm = normalizeGrade(gradeKey);
+        const g = GRADES[norm];
+        if (!g) return norm;
+        return isRuSector(sector) ? g.ruLabel : g.azLabel;
+      }
+
+      function getGroupLabel(groupObj, sector) {
+        if (!groupObj) return '';
+        return isRuSector(sector) ? groupObj.ruTitle : groupObj.azTitle;
+      }
+
+      function getGroupsForSectorAndGrade(_sector, grade) {
+        const normGrade = normalizeGrade(grade);
+        const list = [];
+        if (GROUPS.BURAXILIS.grades.includes(normGrade)) {
+          list.push(GROUPS.BURAXILIS);
+        }
+        if (normGrade === '11') {
+          list.push(GROUPS.GROUP_1, GROUPS.GROUP_2, GROUPS.GROUP_3, GROUPS.GROUP_4);
+        }
+        return list;
+      }
+
+      function getSubjectsForContext(sector, _grade, groupId) {
+        if (groupId === 'BURAXILIS') {
+          if (sector === 'az') {
+            return [
+              SUBJECT_CATALOG.az_dili,
+              SUBJECT_CATALOG.riyaziyyat,
+              SUBJECT_CATALOG.rus_dili,
+              SUBJECT_CATALOG.ingilis_dili,
+              SUBJECT_CATALOG.alman_dili,
+              SUBJECT_CATALOG.fransiz_dili
+            ];
+          }
+          return [
+            SUBJECT_CATALOG.rus_dili,
+            SUBJECT_CATALOG.riyaziyyat,
+            SUBJECT_CATALOG.az_dili,
+            SUBJECT_CATALOG.ingilis_dili,
+            SUBJECT_CATALOG.alman_dili,
+            SUBJECT_CATALOG.fransiz_dili
+          ];
+        }
+
+        if (groupId === 'GROUP_1') {
+          return [
+            SUBJECT_CATALOG.riyaziyyat,
+            SUBJECT_CATALOG.fizika,
+            SUBJECT_CATALOG.kimya_rk,
+            SUBJECT_CATALOG.informatika_ri
+          ];
+        }
+
+        if (groupId === 'GROUP_2') {
+          return [
+            SUBJECT_CATALOG.riyaziyyat,
+            SUBJECT_CATALOG.cografiya,
+            SUBJECT_CATALOG.az_tarixi,
+            SUBJECT_CATALOG.umumi_tarix
+          ];
+        }
+
+        if (groupId === 'GROUP_3') {
+          const anaDili = sector === 'az' ? SUBJECT_CATALOG.ana_dili_az : SUBJECT_CATALOG.ana_dili_ru;
+          return [
+            anaDili,
+            SUBJECT_CATALOG.az_tarixi,
+            SUBJECT_CATALOG.umumi_tarix,
+            SUBJECT_CATALOG.edebiyyat_dt,
+            SUBJECT_CATALOG.cografiya_tc
+          ];
+        }
+
+        if (groupId === 'GROUP_4') {
+          return [
+            SUBJECT_CATALOG.biologiya,
+            SUBJECT_CATALOG.kimya,
+            SUBJECT_CATALOG.fizika
+          ];
+        }
+
+        return [];
+      }
+
+      function formatSubjectLabel(subjectObj, sector) {
+        if (!subjectObj) return '';
+        return isRuSector(sector) ? subjectObj.ru : subjectObj.az;
+      }
+
+      function getSubjectById(subjectId) {
+        if (subjectId === 'az_dovlet_dili_9') return SUBJECT_CATALOG.az_dili;
+        return SUBJECT_CATALOG[subjectId] || { id: subjectId, az: subjectId, ru: subjectId };
+      }
+
+      function formatDocType(docType, sector) {
+        if (isRuSector(sector)) {
+          return docType === 'KEYS' ? 'Ключ ответов' : 'Буклет вопросов';
+        }
+        return docType === 'KEYS' ? 'Cavab açarı' : 'Sual kitabçası';
+      }
+
+      function getModeLabel(mode, sector) {
+        if (isRuSector(sector)) {
+          return mode === 'notes' ? 'Конспекты' : 'Вопросы';
+        }
+        return mode === 'notes' ? 'Qeydlər' : 'Suallar';
+      }
+
+      /* ======================================================================
+         SEED DATA: EXAM PAPERS & STARTER NOTES
+         ====================================================================== */
+      function createSamplePdfDataUrl(title, metaLine) {
+        const safeTitle = String(title || 'Sualxana Imtahan Materiali').replace(/[^\x20-\x7E]/g, '-').replace(/[()\\]/g, '');
+        const safeMeta = String(metaLine || 'Sualxana Archive').replace(/[^\x20-\x7E]/g, '-').replace(/[()\\]/g, '');
+        const streamContent = `BT /F1 16 Tf 50 730 Td (${safeTitle}) Tj /F1 11 Tf 0 -26 Td (${safeMeta}) Tj 0 -28 Td (Sualxana Exam Archive - Sample Preview Document) Tj ET`;
+        const objects = [
+          '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+          '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
+          '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj',
+          `4 0 obj << /Length ${streamContent.length} >> stream\n${streamContent}\nendstream endobj`,
+          '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj'
+        ];
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        for (const obj of objects) {
+          offsets.push(pdf.length);
+          pdf += obj + '\n';
+        }
+        const xrefStart = pdf.length;
+        pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+        for (let i = 1; i < offsets.length; i++) {
+          pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+        }
+        pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+        return 'data:application/pdf;base64,' + btoa(pdf);
+      }
+
+      function getDefaultPapers() {
+        const samples = [
+          {
+            id: 'p-az-9-bur-azdil-2025-a',
+            sector: 'az',
+            grade: '9',
+            groupId: 'BURAXILIS',
+            subjectId: 'az_dili',
+            year: 2025,
+            variant: 'A',
+            docType: 'BOOKLET',
+            title: '9-cu sinif Buraxılış — Azərbaycan dili Sual Kitabçası',
+            examDate: '2025-03-09',
+            pdfName: 'az_9_buraxilis_azdil_2025_A.pdf'
+          },
+          {
+            id: 'p-az-9-bur-azdil-2025-keys',
+            sector: 'az',
+            grade: '9',
+            groupId: 'BURAXILIS',
+            subjectId: 'az_dili',
+            year: 2025,
+            variant: 'A',
+            docType: 'KEYS',
+            title: '9-cu sinif Buraxılış — Azərbaycan dili Cavab Açarları',
+            examDate: '2025-03-09',
+            pdfName: 'az_9_buraxilis_azdil_2025_keys.pdf'
+          },
+          {
+            id: 'p-az-9-bur-riy-2024-b',
+            sector: 'az',
+            grade: '9',
+            groupId: 'BURAXILIS',
+            subjectId: 'riyaziyyat',
+            year: 2024,
+            variant: 'B',
+            docType: 'BOOKLET',
+            title: '9-cu sinif Buraxılış — Riyaziyyat Sual Kitabçası',
+            examDate: '2024-04-14',
+            pdfName: 'az_9_buraxilis_riy_2024_B.pdf'
+          },
+          {
+            id: 'p-az-11-bur-ing-2025-a',
+            sector: 'az',
+            grade: '11',
+            groupId: 'BURAXILIS',
+            subjectId: 'ingilis_dili',
+            year: 2025,
+            variant: 'A',
+            docType: 'BOOKLET',
+            title: '11-ci sinif Buraxılış — İngilis dili Sual Kitabçası',
+            examDate: '2025-03-16',
+            pdfName: 'az_11_buraxilis_ing_2025_A.pdf'
+          },
+          {
+            id: 'p-az-11-g1-riy-2025-a',
+            sector: 'az',
+            grade: '11',
+            groupId: 'GROUP_1',
+            subjectId: 'riyaziyyat',
+            year: 2025,
+            variant: 'A',
+            docType: 'BOOKLET',
+            title: '11-ci sinif I qrup — Riyaziyyat Sual Kitabçası',
+            examDate: '2025-05-25',
+            pdfName: 'az_11_g1_riy_2025_A.pdf'
+          },
+          {
+            id: 'p-az-11-g1-inf-2024-c',
+            sector: 'az',
+            grade: '11',
+            groupId: 'GROUP_1',
+            subjectId: 'informatika_ri',
+            year: 2024,
+            variant: 'C',
+            docType: 'BOOKLET',
+            title: '11-ci sinif I qrup — İnformatika (Rİ) Sual Kitabçası',
+            examDate: '2024-05-26',
+            pdfName: 'az_11_g1_inf_2024_C.pdf'
+          },
+          {
+            id: 'p-az-11-g2-aztar-2025-b',
+            sector: 'az',
+            grade: '11',
+            groupId: 'GROUP_2',
+            subjectId: 'az_tarixi',
+            year: 2025,
+            variant: 'B',
+            docType: 'BOOKLET',
+            title: '11-ci sinif II qrup — Azərbaycan tarixi Sual Kitabçası',
+            examDate: '2025-06-01',
+            pdfName: 'az_11_g2_aztar_2025_B.pdf'
+          },
+          {
+            id: 'p-az-11-g2-umtar-2025-b',
+            sector: 'az',
+            grade: '11',
+            groupId: 'GROUP_2',
+            subjectId: 'umumi_tarix',
+            year: 2025,
+            variant: 'B',
+            docType: 'BOOKLET',
+            title: '11-ci sinif II qrup — Ümumi tarix Sual Kitabçası',
+            examDate: '2025-06-01',
+            pdfName: 'az_11_g2_umtar_2025_B.pdf'
+          },
+          {
+            id: 'p-az-11-g3-edeb-2024-d',
+            sector: 'az',
+            grade: '11',
+            groupId: 'GROUP_3',
+            subjectId: 'edebiyyat_dt',
+            year: 2024,
+            variant: 'D',
+            docType: 'BOOKLET',
+            title: '11-ci sinif III qrup — Ədəbiyyat (DT) Sual Kitabçası',
+            examDate: '2024-06-02',
+            pdfName: 'az_11_g3_edeb_2024_D.pdf'
+          },
+          {
+            id: 'p-az-11-g4-bio-2025-a',
+            sector: 'az',
+            grade: '11',
+            groupId: 'GROUP_4',
+            subjectId: 'biologiya',
+            year: 2025,
+            variant: 'A',
+            docType: 'BOOKLET',
+            title: '11-ci sinif IV qrup — Biologiya Sual Kitabçası',
+            examDate: '2025-06-08',
+            pdfName: 'az_11_g4_bio_2025_A.pdf'
+          },
+          {
+            id: 'p-ru-9-bur-rus-2025-a',
+            sector: 'ru',
+            grade: '9',
+            groupId: 'BURAXILIS',
+            subjectId: 'rus_dili',
+            year: 2025,
+            variant: 'A',
+            docType: 'BOOKLET',
+            title: '9 класс Выпускной — Русский язык Буклет вопросов',
+            examDate: '2025-03-10',
+            pdfName: 'ru_9_vyp_rus_2025_A.pdf'
+          },
+          {
+            id: 'p-ru-9-bur-azdil-2025-a',
+            sector: 'ru',
+            grade: '9',
+            groupId: 'BURAXILIS',
+            subjectId: 'az_dili',
+            year: 2025,
+            variant: 'A',
+            docType: 'BOOKLET',
+            title: '9 класс Выпускной — Азербайджанский язык Буклет вопросов',
+            examDate: '2025-03-22',
+            pdfName: 'ru_9_vyp_azdil_2025_A.pdf'
+          },
+          {
+            id: 'p-ru-11-bur-azdil-2025-b',
+            sector: 'ru',
+            grade: '11',
+            groupId: 'BURAXILIS',
+            subjectId: 'az_dili',
+            year: 2025,
+            variant: 'B',
+            docType: 'BOOKLET',
+            title: '11 класс Выпускной — Азербайджанский язык Буклет',
+            examDate: '2025-03-17',
+            pdfName: 'ru_11_vyp_azdil_2025_B.pdf'
+          },
+          {
+            id: 'p-ru-11-g1-fiz-2025-a',
+            sector: 'ru',
+            grade: '11',
+            groupId: 'GROUP_1',
+            subjectId: 'fizika',
+            year: 2025,
+            variant: 'A',
+            docType: 'BOOKLET',
+            title: '11 класс I группа — Физика Буклет вопросов',
+            examDate: '2025-05-25',
+            pdfName: 'ru_11_g1_fiz_2025_A.pdf'
+          },
+          {
+            id: 'p-ru-11-g2-aztar-2024-a',
+            sector: 'ru',
+            grade: '11',
+            groupId: 'GROUP_2',
+            subjectId: 'az_tarixi',
+            year: 2024,
+            variant: 'A',
+            docType: 'KEYS',
+            title: '11 класс II группа — История Азербайджана Ключ ответов',
+            examDate: '2024-06-01',
+            pdfName: 'ru_11_g2_aztar_2024_keys.pdf'
+          },
+          {
+            id: 'p-ru-11-g2-umtar-2024-a',
+            sector: 'ru',
+            grade: '11',
+            groupId: 'GROUP_2',
+            subjectId: 'umumi_tarix',
+            year: 2024,
+            variant: 'A',
+            docType: 'BOOKLET',
+            title: '11 класс II группа — Всеобщая история Буклет вопросов',
+            examDate: '2024-06-01',
+            pdfName: 'ru_11_g2_umtar_2024_A.pdf'
+          }
+        ];
+
+        return samples.map((item) => ({
+          ...item,
+          pdfDataUrl: createSamplePdfDataUrl(
+            item.title,
+            `${item.sector.toUpperCase()} | ${item.grade} | ${item.year} | Variant ${item.variant}`
+          )
+        }));
+      }
+
+      function getDefaultNotes() {
+        return [
+          {
+            id: 'n-az-9-bur-azdil-1',
+            sector: 'az',
+            grade: '9',
+            groupId: 'BURAXILIS',
+            subjectId: 'az_dili',
+            title: 'Mətn üzərində iş və sintaktik əlaqələr',
+            summary: 'Buraxılış imtahanında mətnin əsas ideyasını müəyyən etmək, kontekstual mənanı seçmək və söz birləşmələrinin tabeli/tabesiz əlaqələrini fərqləndirmək üçün əsas qaydalar.',
+            keypoints: [
+              'Mətnin abzasları arasında məntiqi keçidləri və açar sözləri qeyd edin.',
+              'Məcazi mənalı ifadələri kontekstə görə dəqiqləşdirin.',
+              'İsmi və feli birləşmələrin əsas tərəfini düzgün müəyyənləşdirin.'
+            ]
+          },
+          {
+            id: 'n-az-11-g1-riy-1',
+            sector: 'az',
+            grade: '11',
+            groupId: 'GROUP_1',
+            subjectId: 'riyaziyyat',
+            title: 'Triqonometrik tənliklər və funksiyaların xassələri',
+            summary: '11-ci sinif I qrup imtahanında tez-tez rast gəlinən triqonometrik eyniliklər, aralığa düşən köklərin seçilməsi və törəmə üzrə yığcam xülasə.',
+            keypoints: [
+              'Kökün verilən intervala düşməsini tam ədəd parametrinə (k ∈ Z) görə yoxlayın.',
+              'Dərəcənin azaldılması və çevirmə düsturlarında işarəyə diqqət edin.'
+            ]
+          },
+          {
+            id: 'n-az-11-g2-aztar-1',
+            sector: 'az',
+            grade: '11',
+            groupId: 'GROUP_2',
+            subjectId: 'az_tarixi',
+            title: 'XIX əsr Şimali Azərbaycanın iqtisadi və inzibati dəyişiklikləri',
+            summary: 'Komendant idarəçiliyi, 1840–1846-cı illər islahatları və neft sənayesində inhisarlaşma mərhələlərinin müqayisəli qeydləri.',
+            keypoints: [
+              'İslahatların tarixləri və əsas nəticələrini xronoloji cədvəldə qarşılaşdırın.',
+              'Azərbaycan tarixi və Ümumi tarix mövzularını paralel xronologiyada nəzərdən keçirin.'
+            ]
+          },
+          {
+            id: 'n-ru-9-bur-rus-1',
+            sector: 'ru',
+            grade: '9',
+            groupId: 'BURAXILIS',
+            subjectId: 'rus_dili',
+            title: 'Пунктуация при обособленных членах и причастных оборотах',
+            summary: 'Ключевые правила постановки знаков препинания при причастных и деепричастных оборотах, а также вводных словах в заданиях выпускного экзамена.',
+            keypoints: [
+              'Проверяйте позицию определяемого слова относительно причастного оборота.',
+              'Отличайте вводные слова от омонимичных членов предложения.'
+            ]
+          },
+          {
+            id: 'n-ru-11-g1-fiz-1',
+            sector: 'ru',
+            grade: '11',
+            groupId: 'GROUP_1',
+            subjectId: 'fizika',
+            title: 'Законы сохранения импульса и механической энергии',
+            summary: 'Алгоритм решения задач на упругие и неупругие соударения, работу внешних сил и равновесие твердых тел.',
+            keypoints: [
+              'Записывайте закон сохранения импульса в проекциях на выбранные оси.',
+              'Проверяйте применимость закона сохранения механической энергии при наличии трения.'
+            ]
+          }
+        ];
+      }
+
+      /* ======================================================================
+         SAFE STORAGE & STATE MANAGEMENT
+         ====================================================================== */
+      function safeReadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (err) {
+          console.warn('Storage read error:', err);
+          return fallback;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (err) {
+          console.warn('Storage write error:', err);
+          showToast('Yaddaş limiti aşıldı / Превышен лимит localStorage.');
+          return false;
+        }
+      }
+
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+          if (saved === 'light' || saved === 'dark') return saved;
+        } catch (_) {}
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      }
+
+      const state = {
+        theme: getInitialTheme(),
+        route: 'home',
+        sector: null,
+        mode: null,
+        grade: null,
+        groupId: null,
+        subjectId: null,
+
+        archiveFilters: {
+          query: '',
+          year: 'ALL',
+          variant: 'ALL',
+          docType: 'ALL'
+        },
+
+        adminTab: 'papers',
+        papers: [],
+        notes: [],
+        uploadedPdfDataUrl: '',
+        uploadedPdfName: ''
+      };
+
+      function normalizePaperRecord(p) {
+        return {
+          ...p,
+          grade: normalizeGrade(p.grade),
+          groupId: p.groupId === 'AZ_DIL_D9' ? 'BURAXILIS' : p.groupId,
+          subjectId: p.subjectId === 'az_dovlet_dili_9' ? 'az_dili' : p.subjectId
+        };
+      }
+
+      function normalizeNoteRecord(n) {
+        return {
+          ...n,
+          grade: n.grade ? normalizeGrade(n.grade) : '9',
+          groupId: n.groupId === 'AZ_DIL_D9' ? 'BURAXILIS' : n.groupId,
+          subjectId: n.subjectId === 'az_dovlet_dili_9' ? 'az_dili' : n.subjectId
+        };
+      }
+
+      function loadStateFromStorage() {
+        const storedPapers = safeReadStorage(STORAGE_KEYS.PAPERS, null);
+        if (Array.isArray(storedPapers) && storedPapers.length > 0) {
+          state.papers = storedPapers.map(normalizePaperRecord);
+        } else {
+          state.papers = getDefaultPapers();
+          safeWriteStorage(STORAGE_KEYS.PAPERS, state.papers);
+        }
+
+        const storedNotes = safeReadStorage(STORAGE_KEYS.NOTES, null);
+        if (Array.isArray(storedNotes) && storedNotes.length > 0) {
+          state.notes = storedNotes.map(normalizeNoteRecord);
+        } else {
+          state.notes = getDefaultNotes();
+          safeWriteStorage(STORAGE_KEYS.NOTES, state.notes);
+        }
+      }
+
+      function persistPapers() {
+        safeWriteStorage(STORAGE_KEYS.PAPERS, state.papers);
+      }
+
+      function persistNotes() {
+        safeWriteStorage(STORAGE_KEYS.NOTES, state.notes);
+      }
+
+      /* ======================================================================
+         THEME & TOAST HELPERS
+         ====================================================================== */
+      function applyTheme(theme) {
+        state.theme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        try {
+          localStorage.setItem(STORAGE_KEYS.THEME, state.theme);
+        } catch (_) {}
+
+        const slot = document.getElementById('themeIconSlot');
+        if (!slot) return;
+        if (state.theme === 'dark') {
+          slot.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+        } else {
+          slot.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const el = document.getElementById('toastBanner');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 3000);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* ======================================================================
+         NAVIGATION & BREADCRUMB CONTROLLER
+         ====================================================================== */
+      function navigateTo(route, params = {}) {
+        state.route = route;
+        if (params.sector !== undefined) state.sector = params.sector;
+        if (params.mode !== undefined) state.mode = params.mode;
+        if (params.grade !== undefined) state.grade = params.grade;
+        if (params.groupId !== undefined) state.groupId = params.groupId;
+        if (params.subjectId !== undefined) state.subjectId = params.subjectId;
+
+        if (route === 'archive') {
+          state.archiveFilters = { query: '', year: 'ALL', variant: 'ALL', docType: 'ALL' };
+        }
+
+        updateHeaderActiveStates();
+        renderBreadcrumb();
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function updateHeaderActiveStates() {
+        document.getElementById('navAdminBtn').classList.toggle('active', state.route === 'admin');
+      }
+
+      function renderBreadcrumb() {
+        const listEl = document.getElementById('breadcrumbList');
+        const backBtn = document.getElementById('stepBackBtn');
+        const isRu = isRuSector(state.sector);
+        const crumbs = [];
+
+        if (state.route === 'home') {
+          crumbs.push({ label: 'Ana səhifə', active: true, onClick: null });
+        } else if (state.route === 'admin') {
+          crumbs.push({
+            label: 'Ana səhifə',
+            active: false,
+            onClick: () => navigateTo('home', { sector: null, mode: null, grade: null, groupId: null, subjectId: null })
+          });
+          crumbs.push({ label: 'Admin Panel', active: true });
+        } else if (state.sector) {
+          const sec = SECTORS[state.sector];
+          crumbs.push({
+            label: isRu ? 'Главная' : 'Ana səhifə',
+            active: false,
+            onClick: () => navigateTo('home', { sector: null, mode: null, grade: null, groupId: null, subjectId: null })
+          });
+          crumbs.push({
+            label: sec ? sec.name : state.sector,
+            active: state.route === 'mode',
+            onClick: () => navigateTo('mode', { mode: null, grade: null, groupId: null, subjectId: null })
+          });
+
+          if (state.mode && ['grades', 'groups', 'subjects', 'archive', 'notes'].includes(state.route)) {
+            crumbs.push({
+              label: getModeLabel(state.mode, state.sector),
+              active: state.route === 'grades',
+              onClick: () => navigateTo('grades', { grade: null, groupId: null, subjectId: null })
+            });
+          }
+
+          if (state.grade && ['groups', 'subjects', 'archive', 'notes'].includes(state.route)) {
+            crumbs.push({
+              label: getGradeLabel(state.grade, state.sector),
+              active: state.route === 'groups',
+              onClick: () => navigateTo('groups', { groupId: null, subjectId: null })
+            });
+          }
+
+          if (state.groupId && ['subjects', 'archive', 'notes'].includes(state.route)) {
+            const grp = GROUPS[state.groupId];
+            crumbs.push({
+              label: getGroupLabel(grp, state.sector),
+              active: state.route === 'subjects',
+              onClick: () => navigateTo('subjects', { subjectId: null })
+            });
+          }
+
+          if (state.subjectId && ['archive', 'notes'].includes(state.route)) {
+            const subj = getSubjectById(state.subjectId);
+            crumbs.push({
+              label: formatSubjectLabel(subj, state.sector),
+              active: true
+            });
+          }
+        }
+
+        listEl.innerHTML = crumbs
+          .map((c, idx) => {
+            const sep = idx > 0 ? `<span class="breadcrumb-sep" aria-hidden="true">/</span>` : '';
+            if (c.active || !c.onClick) {
+              return `<span class="breadcrumb-item">${sep}<span class="breadcrumb-link current">${escapeHtml(c.label)}</span></span>`;
+            }
+            return `<span class="breadcrumb-item">${sep}<button type="button" class="breadcrumb-link" data-crumb-idx="${idx}">${escapeHtml(c.label)}</button></span>`;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-crumb-idx]').forEach((btn) => {
+          const idx = Number(btn.getAttribute('data-crumb-idx'));
+          if (crumbs[idx] && crumbs[idx].onClick) {
+            btn.addEventListener('click', crumbs[idx].onClick);
+          }
+        });
+
+        const backMap = {
+          mode: () => navigateTo('home', { sector: null, mode: null, grade: null, groupId: null, subjectId: null }),
+          grades: () => navigateTo('mode', { grade: null, groupId: null, subjectId: null }),
+          groups: () => navigateTo('grades', { groupId: null, subjectId: null }),
+          subjects: () => navigateTo('groups', { subjectId: null }),
+          archive: () => navigateTo('subjects', { subjectId: null }),
+          notes: () => navigateTo('subjects', { subjectId: null }),
+          admin: () => navigateTo('home')
+        };
+
+        if (backMap[state.route]) {
+          backBtn.style.display = 'inline-flex';
+          backBtn.textContent = isRu ? '← Назад' : '← Geri';
+          backBtn.onclick = backMap[state.route];
+        } else {
+          backBtn.style.display = 'none';
+          backBtn.onclick = null;
+        }
+      }
+
+      /* ======================================================================
+         VIEW RENDERERS
+         ====================================================================== */
+      function renderCurrentView() {
+        const container = document.getElementById('viewContainer');
+        switch (state.route) {
+          case 'home':
+            renderHomeView(container);
+            break;
+          case 'mode':
+            renderModeView(container);
+            break;
+          case 'grades':
+            renderGradesView(container);
+            break;
+          case 'groups':
+            renderGroupsView(container);
+            break;
+          case 'subjects':
+            renderSubjectsView(container);
+            break;
+          case 'archive':
+            renderArchiveView(container);
+            break;
+          case 'notes':
+            renderNotesView(container);
+            break;
+          case 'admin':
+            renderAdminView(container);
+            break;
+          default:
+            renderHomeView(container);
+        }
+      }
+
+      /* --- 1. HOME VIEW --- */
+      function renderHomeView(container) {
+        const azCount = state.papers.filter((p) => p.sector === 'az').length;
+        const ruCount = state.papers.filter((p) => p.sector === 'ru').length;
+
+        container.innerHTML = `
+          <div class="hero-block">
+            <div class="hero-eyebrow">Sualxana // İmtahan Arxivi və Qeydlər</div>
+            <h1 class="hero-title">9 və 11-ci sinif imtahan kitabçaları, cavab açarları və mövzu qeydləri</h1>
+            <p class="hero-subtitle">
+              Buraxılış və qəbul imtahanları üzrə tədris bölməsini seçin, suallar və ya qeydlər bölməsinə keçin,
+              sinif, qrup və fənn üzrə arxiv sənədlərini nəzərdən keçirin.
+            </p>
+            <div class="hero-stats">
+              <div class="stat-chip"><strong>${state.papers.length}</strong> arxiv materialı</div>
+              <div class="stat-chip"><strong>${state.notes.length}</strong> qeyd</div>
+              <div class="stat-chip"><strong>9 &amp; 11-ci</strong> sinif proqramı</div>
+            </div>
+          </div>
+
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Tədris bölməsini seçin</h2>
+              <p class="view-subtitle">Davam etmək üçün Azərbaycan bölməsi və ya Русский сектор kartına klikləyin.</p>
+            </div>
+          </div>
+
+          <div class="sector-grid">
+            <button type="button" class="sector-card az" id="selectSectorAzBtn">
+              <div>
+                <div class="sector-card-top">
+                  <div>
+                    <span class="sector-badge">AZ // Bölmə</span>
+                    <h3 class="sector-title">Azərbaycan bölməsi</h3>
+                  </div>
+                  <span class="sector-arrow" aria-hidden="true">-&gt;</span>
+                </div>
+                <p class="sector-desc">
+                  9 və 11-ci sinif buraxılış imtahanları, I–IV qrup qəbul fənləri, sual kitabçaları,
+                  cavab açarları və mövzu qeydləri indeksi.
+                </p>
+              </div>
+              <div class="sector-meta-row">
+                <span>9 &amp; 11-ci sinif</span>
+                <span>/</span>
+                <span>Buraxılış &amp; I–IV qruplar</span>
+                <span>/</span>
+                <span><strong>${azCount}</strong> material</span>
+              </div>
+            </button>
+
+            <button type="button" class="sector-card ru" id="selectSectorRuBtn">
+              <div>
+                <div class="sector-card-top">
+                  <div>
+                    <span class="sector-badge">RU // Сектор</span>
+                    <h3 class="sector-title">Русский сектор</h3>
+                  </div>
+                  <span class="sector-arrow" aria-hidden="true">-&gt;</span>
+                </div>
+                <p class="sector-desc">
+                  Экзаменационные буклеты, ключи ответов и конспекты для 9 и 11 классов русского сектора:
+                  выпускной экзамен и I–IV группы специальностей.
+                </p>
+              </div>
+              <div class="sector-meta-row">
+                <span>9 и 11 классы</span>
+                <span>/</span>
+                <span>Выпускной &amp; I–IV группы</span>
+                <span>/</span>
+                <span><strong>${ruCount}</strong> материалов</span>
+              </div>
+            </button>
+          </div>
+        `;
+
+        document.getElementById('selectSectorAzBtn').addEventListener('click', () => {
+          navigateTo('mode', { sector: 'az', mode: null, grade: null, groupId: null, subjectId: null });
+        });
+        document.getElementById('selectSectorRuBtn').addEventListener('click', () => {
+          navigateTo('mode', { sector: 'ru', mode: null, grade: null, groupId: null, subjectId: null });
+        });
+      }
+
+      /* --- 2. MODE SELECTION VIEW --- */
+      function renderModeView(container) {
+        const isRu = isRuSector(state.sector);
+        const sectorObj = SECTORS[state.sector] || SECTORS.az;
+        const sectorPapersCount = state.papers.filter((p) => p.sector === state.sector).length;
+        const sectorNotesCount = state.notes.filter((n) => n.sector === state.sector).length;
+
+        container.innerHTML = `
+          <div class="view-header">
+            <div>
+              <span class="choice-tag highlight">${escapeHtml(sectorObj.name)}</span>
+              <h2 class="view-title" style="margin-top:8px;">
+                ${isRu ? 'Выберите раздел: Вопросы или Конспекты' : 'Bölmə istiqamətini seçin: Suallar və ya Qeydlər'}
+              </h2>
+              <p class="view-subtitle">
+                ${
+                  isRu
+                    ? 'Далее выберите класс, группу и предмет внутри выбранного раздела.'
+                    : 'Seçdiyiniz istiqamət daxilində sinif, qrup və fənn ardıcıllığı ilə davam edin.'
+                }
+              </p>
+            </div>
+          </div>
+
+          <div class="card-grid-2">
+            <button type="button" class="choice-card" id="chooseModeQuestionsBtn">
+              <div>
+                <div class="choice-card-header">
+                  <span class="choice-tag highlight">${isRu ? 'АРХИВ // ВОПРОСЫ' : 'ARXİV // SUALLAR'}</span>
+                  <span class="choice-tag">${sectorPapersCount} ${isRu ? 'документов' : 'sənəd'}</span>
+                </div>
+                <h3 class="choice-title">${isRu ? 'Вопросы' : 'Suallar'}</h3>
+                <p class="choice-desc" style="margin-top:8px;">
+                  ${
+                    isRu
+                      ? 'Буклеты вопросов и ключи ответов с фильтрацией по году, варианту, типу документа и ключевому слову.'
+                      : 'Sual kitabçaları və cavab açarları arxivi: il, variant, sənəd növü və açar söz üzrə filtrasiya.'
+                  }
+                </p>
+              </div>
+              <div class="choice-footer">
+                <span>${isRu ? 'Выбрать класс ->' : 'Sinif seç ->'}</span>
+                <span>[01]</span>
+              </div>
+            </button>
+
+            <button type="button" class="choice-card" id="chooseModeNotesBtn">
+              <div>
+                <div class="choice-card-header">
+                  <span class="choice-tag highlight">${isRu ? 'ТЕОРИЯ // КОНСПЕКТЫ' : 'TƏKRAR // QEYDLƏR'}</span>
+                  <span class="choice-tag">${sectorNotesCount} ${isRu ? 'конспектов' : 'qeyd'}</span>
+                </div>
+                <h3 class="choice-title">${isRu ? 'Конспекты' : 'Qeydlər'}</h3>
+                <p class="choice-desc" style="margin-top:8px;">
+                  ${
+                    isRu
+                      ? 'Учебные конспекты и опорные тезисы по классам, группам и предметам выбранного сектора.'
+                      : 'Seçilmiş bölmə üzrə sinif, qrup və fənlər üzrə mövzu qeydləri və əsas təkrar bəndləri.'
+                  }
+                </p>
+              </div>
+              <div class="choice-footer">
+                <span>${isRu ? 'Выбрать класс ->' : 'Sinif seç ->'}</span>
+                <span>[02]</span>
+              </div>
+            </button>
+          </div>
+        `;
+
+        document.getElementById('chooseModeQuestionsBtn').addEventListener('click', () => {
+          navigateTo('grades', { mode: 'questions', grade: null, groupId: null, subjectId: null });
+        });
+
+        document.getElementById('chooseModeNotesBtn').addEventListener('click', () => {
+          navigateTo('grades', { mode: 'notes', grade: null, groupId: null, subjectId: null });
+        });
+      }
+
+      /* --- 3. GRADE SELECTION VIEW --- */
+      function renderGradesView(container) {
+        const isRu = isRuSector(state.sector);
+        const sectorObj = SECTORS[state.sector] || SECTORS.az;
+        const modeLabel = getModeLabel(state.mode || 'questions', state.sector);
+
+        container.innerHTML = `
+          <div class="view-header">
+            <div>
+              <span class="choice-tag highlight">${escapeHtml(sectorObj.name)} // ${escapeHtml(modeLabel)}</span>
+              <h2 class="view-title" style="margin-top:8px;">${isRu ? 'Выберите класс' : 'Sinif seçin'}</h2>
+              <p class="view-subtitle">
+                ${
+                  isRu
+                    ? 'Выберите 9 класс или 11 класс для перехода к группам и предметам.'
+                    : 'Qruplar və fənlərə keçmək üçün 9-cu və ya 11-ci sinfi seçin.'
+                }
+              </p>
+            </div>
+          </div>
+
+          <div class="card-grid-2">
+            ${['9', '11']
+              .map((gKey) => {
+                const g = GRADES[gKey];
+                const gradeLabel = getGradeLabel(gKey, state.sector);
+                const itemCount =
+                  state.mode === 'notes'
+                    ? state.notes.filter((n) => n.sector === state.sector && (!n.grade || n.grade === gKey)).length
+                    : state.papers.filter((p) => p.sector === state.sector && p.grade === gKey).length;
+                const unitText =
+                  state.mode === 'notes'
+                    ? isRu ? 'конспектов' : 'qeyd'
+                    : isRu ? 'документов' : 'sənəd';
+                return `
+                  <button type="button" class="choice-card" data-grade-select="${gKey}">
+                    <div>
+                      <div class="choice-card-header">
+                        <span class="choice-tag highlight">${escapeHtml(gradeLabel)}</span>
+                        <span class="choice-tag">${itemCount} ${unitText}</span>
+                      </div>
+                      <h3 class="choice-title">${escapeHtml(gradeLabel)}</h3>
+                      <p class="choice-desc" style="margin-top:8px;">${isRu ? escapeHtml(g.ruDesc) : escapeHtml(g.azDesc)}</p>
+                    </div>
+                    <div class="choice-footer">
+                      <span>${isRu ? 'Перейти к группам' : 'Qruplara keç'}</span>
+                      <span>-&gt;</span>
+                    </div>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        container.querySelectorAll('[data-grade-select]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosenGrade = btn.getAttribute('data-grade-select');
+            navigateTo('groups', { grade: chosenGrade, groupId: null, subjectId: null });
+          });
+        });
+      }
+
+      /* --- 4. GROUP / EXAM TYPE VIEW --- */
+      function renderGroupsView(container) {
+        const isRu = isRuSector(state.sector);
+        const groups = getGroupsForSectorAndGrade(state.sector, state.grade);
+        const modeLabel = getModeLabel(state.mode || 'questions', state.sector);
+        const gradeLabel = getGradeLabel(state.grade, state.sector);
+
+        container.innerHTML = `
+          <div class="view-header">
+            <div>
+              <span class="choice-tag highlight">${escapeHtml(SECTORS[state.sector].name)} // ${escapeHtml(modeLabel)} // ${escapeHtml(gradeLabel)}</span>
+              <h2 class="view-title" style="margin-top:8px;">
+                ${isRu ? 'Выберите группу или тип экзамена' : 'Qrup və ya imtahan növünü seçin'}
+              </h2>
+              <p class="view-subtitle">
+                ${
+                  isRu
+                    ? 'Выберите направление подготовки, чтобы открыть список предметов.'
+                    : 'Fənlər siyahısına keçmək üçün müvafiq imtahan növü və ya qrupu seçin.'
+                }
+              </p>
+            </div>
+          </div>
+
+          <div class="card-grid-2">
+            ${groups
+              .map((grp) => {
+                const groupLabel = getGroupLabel(grp, state.sector);
+                const subjCount = getSubjectsForContext(state.sector, state.grade, grp.id).length;
+                const statText =
+                  state.mode === 'notes'
+                    ? isRu ? `${subjCount} предметов` : `${subjCount} fənn`
+                    : (() => {
+                        const docCount = state.papers.filter(
+                          (p) => p.sector === state.sector && p.grade === state.grade && p.groupId === grp.id
+                        ).length;
+                        return isRu ? `${subjCount} предметов · ${docCount} файлов` : `${subjCount} fənn · ${docCount} sənəd`;
+                      })();
+
+                return `
+                  <button type="button" class="choice-card" data-group-select="${grp.id}">
+                    <div>
+                      <div class="choice-card-header">
+                        <span class="choice-tag highlight">${escapeHtml(groupLabel)}</span>
+                        <span class="choice-tag">${escapeHtml(statText)}</span>
+                      </div>
+                      <h3 class="choice-title">${escapeHtml(groupLabel)}</h3>
+                      <p class="choice-desc" style="margin-top:8px;">${isRu ? escapeHtml(grp.ruDesc) : escapeHtml(grp.azDesc)}</p>
+                    </div>
+                    <div class="choice-footer">
+                      <span>${isRu ? 'Открыть предметы' : 'Fənlərə bax'}</span>
+                      <span>-&gt;</span>
+                    </div>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        container.querySelectorAll('[data-group-select]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const gid = btn.getAttribute('data-group-select');
+            navigateTo('subjects', { groupId: gid, subjectId: null });
+          });
+        });
+      }
+
+      /* --- 5. SUBJECTS VIEW --- */
+      function renderSubjectsView(container) {
+        const isRu = isRuSector(state.sector);
+        const grp = GROUPS[state.groupId];
+        const subjects = getSubjectsForContext(state.sector, state.grade, state.groupId);
+        const isNotesMode = state.mode === 'notes';
+        const modeLabel = getModeLabel(state.mode || 'questions', state.sector);
+        const gradeLabel = getGradeLabel(state.grade, state.sector);
+        const groupLabel = getGroupLabel(grp, state.sector);
+
+        container.innerHTML = `
+          <div class="view-header">
+            <div>
+              <span class="choice-tag highlight">${escapeHtml(SECTORS[state.sector].name)} // ${escapeHtml(modeLabel)} // ${escapeHtml(gradeLabel)} // ${escapeHtml(groupLabel)}</span>
+              <h2 class="view-title" style="margin-top:8px;">
+                ${isRu ? 'Выберите предмет' : 'Fənn seçin'}
+              </h2>
+              <p class="view-subtitle">
+                ${
+                  isNotesMode
+                    ? isRu
+                      ? 'Выберите предмет, чтобы открыть конспекты по выбранному классу и группе.'
+                      : 'Seçilmiş sinif və qrup üzrə mövzu qeydlərini açmaq üçün fənnə klikləyin.'
+                    : isRu
+                      ? 'Нажмите на предмет, чтобы открыть архив буклетов вопросов и ключей ответов.'
+                      : 'Sual kitabçaları və cavab açarları arxivini açmaq üçün fənnə klikləyin.'
+                }
+              </p>
+            </div>
+          </div>
+
+          <div class="card-grid-3">
+            ${subjects
+              .map((subj) => {
+                const paperCount = state.papers.filter(
+                  (p) =>
+                    p.sector === state.sector &&
+                    p.grade === state.grade &&
+                    p.groupId === state.groupId &&
+                    p.subjectId === subj.id
+                ).length;
+                const notesCount = state.notes.filter(
+                  (n) =>
+                    n.sector === state.sector &&
+                    (!n.grade || n.grade === state.grade) &&
+                    n.groupId === state.groupId &&
+                    n.subjectId === subj.id
+                ).length;
+
+                const badgeText = isNotesMode
+                  ? isRu ? `${notesCount} конспектов` : `${notesCount} qeyd`
+                  : isRu ? `${paperCount} материалов` : `${paperCount} sənəd`;
+
+                const ctaText = isNotesMode
+                  ? isRu ? 'Открыть конспекты' : 'Qeydləri aç'
+                  : isRu ? 'Открыть архив' : 'Arxivi aç';
+
+                return `
+                  <button type="button" class="choice-card" data-subject-select="${subj.id}">
+                    <div>
+                      <div class="choice-card-header">
+                        <span class="choice-tag">${escapeHtml(badgeText)}</span>
+                      </div>
+                      <h3 class="choice-title">${escapeHtml(formatSubjectLabel(subj, state.sector))}</h3>
+                    </div>
+                    <div class="choice-footer">
+                      <span>${ctaText}</span>
+                      <span>-&gt;</span>
+                    </div>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        container.querySelectorAll('[data-subject-select]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sid = btn.getAttribute('data-subject-select');
+            if (isNotesMode) {
+              navigateTo('notes', { subjectId: sid });
+            } else {
+              navigateTo('archive', { subjectId: sid });
+            }
+          });
+        });
+      }
+
+      /* --- 6. ARCHIVE VIEW WITH FILTERS & PDF MODAL --- */
+      function renderArchiveView(container) {
+        const isRu = isRuSector(state.sector);
+        const subj = getSubjectById(state.subjectId);
+        const grp = GROUPS[state.groupId];
+        const gradeLabel = getGradeLabel(state.grade, state.sector);
+        const groupLabel = getGroupLabel(grp, state.sector);
+        const subjectLabel = formatSubjectLabel(subj, state.sector);
+
+        const basePapers = state.papers.filter(
+          (p) =>
+            p.sector === state.sector &&
+            p.grade === state.grade &&
+            p.groupId === state.groupId &&
+            p.subjectId === state.subjectId
+        );
+
+        const years = Array.from(new Set(basePapers.map((p) => String(p.year)))).sort((a, b) => Number(b) - Number(a));
+        const variants = ['A', 'B', 'C', 'D'];
+
+        const filtered = basePapers.filter((p) => {
+          if (state.archiveFilters.year !== 'ALL' && String(p.year) !== String(state.archiveFilters.year)) {
+            return false;
+          }
+          if (state.archiveFilters.variant !== 'ALL' && String(p.variant) !== String(state.archiveFilters.variant)) {
+            return false;
+          }
+          if (state.archiveFilters.docType !== 'ALL' && p.docType !== state.archiveFilters.docType) {
+            return false;
+          }
+          const q = state.archiveFilters.query.trim().toLowerCase();
+          if (q) {
+            const haystack = [
+              p.title || '',
+              String(p.year || ''),
+              p.examDate || '',
+              p.variant || '',
+              p.pdfName || ''
+            ]
+              .join(' ')
+              .toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        container.innerHTML = `
+          <div class="view-header">
+            <div>
+              <span class="choice-tag highlight">${escapeHtml(SECTORS[state.sector].name)} · ${escapeHtml(gradeLabel)} · ${escapeHtml(groupLabel)}</span>
+              <h2 class="view-title" style="margin-top:6px;">${escapeHtml(subjectLabel)}</h2>
+              <p class="view-subtitle">
+                ${
+                  isRu
+                    ? `Показано <strong>${filtered.length}</strong> из <strong>${basePapers.length}</strong> материалов.`
+                    : `Ümumi <strong>${basePapers.length}</strong> materialdan <strong>${filtered.length}</strong> nəticə göstərilir.`
+                }
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="jumpToSubjectNotesBtn">
+              ${isRu ? 'Конспекты по предмету' : 'Fənn üzrə qeydlər'}
+            </button>
+          </div>
+
+          <div class="filter-panel">
+            <div class="filter-grid">
+              <div class="field-group field-search">
+                <label class="field-label" for="archiveSearchInput">
+                  ${isRu ? 'Поиск (название, год, дата, вариант)' : 'Açar söz (başlıq, il, tarix, variant)'}
+                </label>
+                <input
+                  type="search"
+                  id="archiveSearchInput"
+                  class="input-control"
+                  placeholder="${isRu ? 'Например: 2025, A, 03-09, буклет...' : 'Məsələn: 2025, A, 03-09, kitabça...'}"
+                  value="${escapeHtml(state.archiveFilters.query)}"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="archiveYearSelect">${isRu ? 'Год' : 'İl'}</label>
+                <select id="archiveYearSelect" class="select-control">
+                  <option value="ALL" ${state.archiveFilters.year === 'ALL' ? 'selected' : ''}>${isRu ? 'Все' : 'Hamısı'}</option>
+                  ${years.map((yr) => `<option value="${escapeHtml(yr)}" ${String(state.archiveFilters.year) === yr ? 'selected' : ''}>${escapeHtml(yr)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="archiveVariantSelect">${isRu ? 'Вариант' : 'Variant'}</label>
+                <select id="archiveVariantSelect" class="select-control">
+                  <option value="ALL" ${state.archiveFilters.variant === 'ALL' ? 'selected' : ''}>${isRu ? 'Все' : 'Hamısı'}</option>
+                  ${variants.map((v) => `<option value="${v}" ${state.archiveFilters.variant === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="archiveDocTypeSelect">${isRu ? 'Тип документа' : 'Sənəd növü'}</label>
+                <select id="archiveDocTypeSelect" class="select-control">
+                  <option value="ALL" ${state.archiveFilters.docType === 'ALL' ? 'selected' : ''}>${isRu ? 'Все' : 'Hamısı'}</option>
+                  <option value="BOOKLET" ${state.archiveFilters.docType === 'BOOKLET' ? 'selected' : ''}>${isRu ? 'Буклет вопросов' : 'Sual kitabçası'}</option>
+                  <option value="KEYS" ${state.archiveFilters.docType === 'KEYS' ? 'selected' : ''}>${isRu ? 'Ключ ответов' : 'Cavab açarı'}</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <button type="button" class="btn btn-ghost" id="resetArchiveFiltersBtn">${isRu ? 'Сбросить' : 'Sıfırla'}</button>
+              </div>
+            </div>
+          </div>
+
+          ${
+            filtered.length === 0
+              ? `
+                <div class="empty-state">
+                  <div class="empty-state-title">
+                    ${isRu ? 'Подходящие материалы не найдены' : 'Uyğun imtahan materialı tapılmadı'}
+                  </div>
+                  <p>
+                    ${
+                      isRu
+                        ? 'Измените параметры фильтрации или добавьте документ в разделе Admin.'
+                        : 'Axtarış sözünü və ya filtrləri dəyişin və ya Admin bölməsindən yeni sənəd əlavə edin.'
+                    }
+                  </p>
+                </div>
+              `
+              : `
+                <div class="papers-list">
+                  ${filtered
+                    .map((paper) => {
+                      const docBadgeClass = paper.docType === 'KEYS' ? 'badge-keys' : 'badge-booklet';
+                      const hasPdf = Boolean(paper.pdfDataUrl);
+                      return `
+                        <article class="paper-card">
+                          <div>
+                            <div class="paper-badges">
+                              <span class="badge badge-year">${escapeHtml(paper.year)}</span>
+                              <span class="badge badge-variant">${isRu ? 'Вариант' : 'Variant'} ${escapeHtml(paper.variant || 'A')}</span>
+                              <span class="badge ${docBadgeClass}">${escapeHtml(formatDocType(paper.docType, state.sector))}</span>
+                              ${
+                                hasPdf
+                                  ? '<span class="badge badge-pdf">PDF</span>'
+                                  : `<span class="badge badge-pdf">${isRu ? 'PDF не прикреплен' : 'PDF əlavə edilməyib'}</span>`
+                              }
+                            </div>
+                            <h3 class="paper-title">${escapeHtml(paper.title || subjectLabel)}</h3>
+                            <div class="paper-meta">
+                              ${
+                                paper.examDate
+                                  ? `<span>${isRu ? 'Дата' : 'Tarix'}: <strong>${escapeHtml(paper.examDate)}</strong></span>`
+                                  : ''
+                              }
+                              <span>${isRu ? 'Класс' : 'Sinif'}: <strong>${escapeHtml(gradeLabel)}</strong></span>
+                            </div>
+                          </div>
+
+                          <div class="paper-actions">
+                            <button type="button" class="btn btn-primary btn-sm" data-view-pdf="${escapeHtml(paper.id)}">
+                              View PDF
+                            </button>
+                            ${
+                              hasPdf
+                                ? `<button type="button" class="btn btn-ghost btn-sm" data-download-pdf="${escapeHtml(paper.id)}">${isRu ? 'Скачать' : 'Yüklə'}</button>`
+                                : `<span style="font-size:12px;color:var(--text-muted);">${isRu ? 'Нет файла' : 'Fayl yoxdur'}</span>`
+                            }
+                          </div>
+                        </article>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              `
+          }
+        `;
+
+        const searchInput = document.getElementById('archiveSearchInput');
+        searchInput.addEventListener('input', (e) => {
+          state.archiveFilters.query = e.target.value;
+          renderArchiveView(container);
+          const nextInput = document.getElementById('archiveSearchInput');
+          if (nextInput) {
+            nextInput.focus();
+            nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
+          }
+        });
+
+        document.getElementById('archiveYearSelect').addEventListener('change', (e) => {
+          state.archiveFilters.year = e.target.value;
+          renderArchiveView(container);
+        });
+
+        document.getElementById('archiveVariantSelect').addEventListener('change', (e) => {
+          state.archiveFilters.variant = e.target.value;
+          renderArchiveView(container);
+        });
+
+        document.getElementById('archiveDocTypeSelect').addEventListener('change', (e) => {
+          state.archiveFilters.docType = e.target.value;
+          renderArchiveView(container);
+        });
+
+        document.getElementById('resetArchiveFiltersBtn').addEventListener('click', () => {
+          state.archiveFilters = { query: '', year: 'ALL', variant: 'ALL', docType: 'ALL' };
+          renderArchiveView(container);
+        });
+
+        document.getElementById('jumpToSubjectNotesBtn').addEventListener('click', () => {
+          navigateTo('notes', { mode: 'notes' });
+        });
+
+        container.querySelectorAll('[data-view-pdf]').forEach((btn) => {
+          btn.addEventListener('click', () => openPdfModal(btn.getAttribute('data-view-pdf')));
+        });
+
+        container.querySelectorAll('[data-download-pdf]').forEach((btn) => {
+          btn.addEventListener('click', () => downloadPaperPdf(btn.getAttribute('data-download-pdf')));
+        });
+      }
+
+      /* --- 7. NOTES VIEW --- */
+      function renderNotesView(container) {
+        const isRu = isRuSector(state.sector);
+        const grp = GROUPS[state.groupId];
+        const subj = getSubjectById(state.subjectId);
+        const gradeLabel = getGradeLabel(state.grade, state.sector);
+        const groupLabel = getGroupLabel(grp, state.sector);
+        const subjectLabel = formatSubjectLabel(subj, state.sector);
+
+        const matchingNotes = state.notes.filter(
+          (n) =>
+            n.sector === state.sector &&
+            (!n.grade || n.grade === state.grade) &&
+            n.groupId === state.groupId &&
+            n.subjectId === state.subjectId
+        );
+
+        container.innerHTML = `
+          <div class="view-header">
+            <div>
+              <span class="choice-tag highlight">${escapeHtml(SECTORS[state.sector].name)} · ${escapeHtml(gradeLabel)} · ${escapeHtml(groupLabel)}</span>
+              <h2 class="view-title" style="margin-top:6px;">${escapeHtml(subjectLabel)}</h2>
+              <p class="view-subtitle">
+                ${
+                  isRu
+                    ? 'Учебные конспекты и опорные материалы по выбранному предмету.'
+                    : 'Seçilmiş fənn üzrə mövzu qeydləri və əsas təkrar materialları.'
+                }
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="jumpToSubjectArchiveBtn">
+              ${isRu ? 'Архив вопросов' : 'Suallar arxivi'}
+            </button>
+          </div>
+
+          ${
+            matchingNotes.length === 0
+              ? renderStarterNoteFallback(state.sector, state.grade, state.groupId, state.subjectId, isRu)
+              : `
+                <div class="notes-grid">
+                  ${matchingNotes
+                    .map((note) => {
+                      const pointsHtml =
+                        Array.isArray(note.keypoints) && note.keypoints.length > 0
+                          ? `<ul class="note-keypoints">${note.keypoints.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ul>`
+                          : '';
+                      return `
+                        <article class="note-card">
+                          <div class="note-tags">
+                            <span class="badge badge-variant">${escapeHtml(gradeLabel)}</span>
+                            <span class="badge badge-year">${escapeHtml(groupLabel)}</span>
+                            <span class="badge badge-booklet">${escapeHtml(subjectLabel)}</span>
+                          </div>
+                          <h3 class="note-title">${escapeHtml(note.title)}</h3>
+                          <p class="note-body">${escapeHtml(note.summary)}</p>
+                          ${pointsHtml}
+                        </article>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              `
+          }
+        `;
+
+        document.getElementById('jumpToSubjectArchiveBtn').addEventListener('click', () => {
+          navigateTo('archive', { mode: 'questions' });
+        });
+      }
+
+      function renderStarterNoteFallback(sector, grade, groupId, subjectId, isRu) {
+        const gradeLabel = getGradeLabel(grade, sector);
+        const grpLabel = getGroupLabel(GROUPS[groupId], sector);
+        const subjLabel = formatSubjectLabel(getSubjectById(subjectId), sector);
+
+        const title = isRu
+          ? `Стартовый конспект: ${subjLabel}`
+          : `Başlanğıc qeyd: ${subjLabel}`;
+
+        const summary = isRu
+          ? `Для выбранного раздела (${gradeLabel} · ${grpLabel} · ${subjLabel}) пока нет пользовательских конспектов. Используйте этот стартовый конспект для повторения ключевых понятий и формул либо добавьте свой конспект через Admin.`
+          : `Seçilmiş bölmə (${gradeLabel} · ${grpLabel} · ${subjLabel}) üçün hələ xüsusi qeyd əlavə edilməyib. Əsas anlayış və düsturları təkrarlamaq üçün bu başlanğıc qeyddən istifadə edin və ya Admin panelindən yeni qeyd əlavə edin.`;
+
+        const bullets = isRu
+          ? [
+              'Систематизируйте основные темы и формулы по программе предмета.',
+              'Фиксируйте типовые ошибки после разбора экзаменационных вариантов.'
+            ]
+          : [
+              'Fənn proqramı üzrə əsas mövzuları və düsturları ardıcıl qeyd edin.',
+              'İmtahan suallarının təhlilindən sonra diqqət tələb edən bəndləri ayırın.'
+            ];
+
+        return `
+          <div class="notes-grid">
+            <article class="note-card fallback">
+              <div class="note-tags">
+                <span class="badge badge-variant">${isRu ? 'Стартовый конспект' : 'Başlanğıc Qeyd'}</span>
+                <span class="badge badge-year">${escapeHtml(gradeLabel)}</span>
+                <span class="badge badge-booklet">${escapeHtml(grpLabel)}</span>
+              </div>
+              <h3 class="note-title">${escapeHtml(title)}</h3>
+              <p class="note-body">${escapeHtml(summary)}</p>
+              <ul class="note-keypoints">
+                ${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+              </ul>
+              <div>
+                <button type="button" class="btn btn-secondary btn-sm" id="fallbackGoAdminBtn">
+                  ${isRu ? 'Добавить конспект в Admin' : 'Admin paneldə qeyd əlavə et'}
+                </button>
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      /* --- 8. ADMIN PANEL VIEW --- */
+      function renderAdminView(container) {
+        const isPapersTab = state.adminTab === 'papers';
+
+        container.innerHTML = `
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Admin Panel</h2>
+              <p class="view-subtitle">İmtahan sənədlərini və qeydləri idarə edin. Bütün dəyişikliklər brauzer yaddaşında (localStorage) saxlanılır.</p>
+            </div>
+          </div>
+
+          <div class="admin-tabs">
+            <div class="admin-tab-list" role="tablist">
+              <button type="button" class="admin-tab-btn ${isPapersTab ? 'active' : ''}" id="adminTabPapersBtn" role="tab" aria-selected="${isPapersTab}">
+                Materiallar / Материалы (${state.papers.length})
+              </button>
+              <button type="button" class="admin-tab-btn ${!isPapersTab ? 'active' : ''}" id="adminTabNotesBtn" role="tab" aria-selected="${!isPapersTab}">
+                Qeydlər / Конспекты (${state.notes.length})
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="resetDefaultsBtn">
+              Standart nümunələrə qaytar
+            </button>
+          </div>
+
+          <div id="adminTabContent"></div>
+        `;
+
+        document.getElementById('adminTabPapersBtn').addEventListener('click', () => {
+          state.adminTab = 'papers';
+          renderAdminView(container);
+        });
+
+        document.getElementById('adminTabNotesBtn').addEventListener('click', () => {
+          state.adminTab = 'notes';
+          renderAdminView(container);
+        });
+
+        document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+          state.papers = getDefaultPapers();
+          state.notes = getDefaultNotes();
+          persistPapers();
+          persistNotes();
+          showToast('Standart materiallar və qeydlər bərpa edildi.');
+          renderAdminView(container);
+        });
+
+        const tabContent = document.getElementById('adminTabContent');
+        if (isPapersTab) {
+          renderAdminPapersTab(tabContent);
+        } else {
+          renderAdminNotesTab(tabContent);
+        }
+      }
+
+      function renderAdminPapersTab(host) {
+        state.uploadedPdfDataUrl = '';
+        state.uploadedPdfName = '';
+
+        host.innerHTML = `
+          <div class="admin-layout">
+            <div class="admin-form-card">
+              <h3>Yeni imtahan materialı əlavə et</h3>
+              <form id="addPaperForm" class="form-stack">
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="paperSector">Bölmə / Сектор</label>
+                    <select id="paperSector" class="select-control" required>
+                      <option value="az">Azərbaycan bölməsi (az)</option>
+                      <option value="ru">Русский сектор (ru)</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="paperGrade">Sinif / Класс</label>
+                    <select id="paperGrade" class="select-control" required>
+                      <option value="9">9-cu sinif / 9 класс</option>
+                      <option value="11">11-ci sinif / 11 класс</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="paperGroup">Qrup / İmtahan növü</label>
+                  <select id="paperGroup" class="select-control" required></select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="paperSubject">Fənn / Предмет</label>
+                  <select id="paperSubject" class="select-control" required></select>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="paperYear">İl / Год</label>
+                    <input type="number" id="paperYear" class="input-control" min="2015" max="2030" value="2025" required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="paperVariant">Variant / Вариант</label>
+                    <select id="paperVariant" class="select-control">
+                      <option value="A">A</option>
+                      <option value="B">B</option>
+                      <option value="C">C</option>
+                      <option value="D">D</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="paperDocType">Sənəd növü / Тип</label>
+                    <select id="paperDocType" class="select-control">
+                      <option value="BOOKLET">Sual kitabçası / Буклет вопросов</option>
+                      <option value="KEYS">Cavab açarı / Ключ ответов</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="paperDate">İmtahan tarixi (istəyə bağlı)</label>
+                    <input type="date" id="paperDate" class="input-control" />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="paperTitle">Başlıq (istəyə bağlı)</label>
+                  <input type="text" id="paperTitle" class="input-control" placeholder="Məsələn: 9-cu sinif Buraxılış — Riyaziyyat" />
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="paperPdfFile">PDF fayl əlavə et (istəyə bağlı)</label>
+                  <div class="file-upload-box">
+                    <input type="file" id="paperPdfFile" accept="application/pdf,.pdf" />
+                    <div class="file-upload-hint" id="pdfUploadStatus">
+                      .pdf fayl seçilməyib (böyük fayllarda brauzer localStorage limiti nəzərə alınır).
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Materialı saxla</button>
+              </form>
+            </div>
+
+            <div class="admin-list-card">
+              <h3>Mövcud materiallar (${state.papers.length})</h3>
+              <div class="admin-items-stack">
+                ${
+                  state.papers.length === 0
+                    ? `<div class="empty-state"><div class="empty-state-title">Material yoxdur</div></div>`
+                    : state.papers
+                        .map((p) => {
+                          const sObj = getSubjectById(p.subjectId);
+                          const gObj = GROUPS[p.groupId];
+                          return `
+                            <div class="admin-item-row">
+                              <div>
+                                <div class="admin-item-title">${escapeHtml(p.title || formatSubjectLabel(sObj, p.sector))}</div>
+                                <div class="admin-item-sub">
+                                  ${p.sector.toUpperCase()} · ${escapeHtml(getGradeLabel(p.grade, p.sector))} · ${escapeHtml(getGroupLabel(gObj, p.sector))} · ${escapeHtml(p.year)} · ${escapeHtml(p.variant)} · ${escapeHtml(formatDocType(p.docType, p.sector))}
+                                  ${p.pdfName ? ` · <em>${escapeHtml(p.pdfName)}</em>` : ''}
+                                </div>
+                              </div>
+                              <button type="button" class="btn btn-danger-soft btn-sm" data-delete-paper="${escapeHtml(p.id)}">Sil</button>
+                            </div>
+                          `;
+                        })
+                        .join('')
+                }
+              </div>
+            </div>
+          </div>
+        `;
+
+        const sectorSel = document.getElementById('paperSector');
+        const gradeSel = document.getElementById('paperGrade');
+        const groupSel = document.getElementById('paperGroup');
+        const subjectSel = document.getElementById('paperSubject');
+
+        function syncGroupAndSubjectDropdowns() {
+          const secVal = sectorSel.value;
+          const grVal = gradeSel.value;
+          const validGroups = getGroupsForSectorAndGrade(secVal, grVal);
+          groupSel.innerHTML = validGroups
+            .map((g) => `<option value="${g.id}">${escapeHtml(getGroupLabel(g, secVal))}</option>`)
+            .join('');
+
+          const chosenGroupId = validGroups[0] ? validGroups[0].id : 'BURAXILIS';
+          const validSubjects = getSubjectsForContext(secVal, grVal, chosenGroupId);
+          subjectSel.innerHTML = validSubjects
+            .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, secVal))}</option>`)
+            .join('');
+        }
+
+        function syncSubjectDropdownOnly() {
+          const secVal = sectorSel.value;
+          const grVal = gradeSel.value;
+          const chosenGroupId = groupSel.value;
+          const validSubjects = getSubjectsForContext(secVal, grVal, chosenGroupId);
+          subjectSel.innerHTML = validSubjects
+            .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, secVal))}</option>`)
+            .join('');
+        }
+
+        syncGroupAndSubjectDropdowns();
+        sectorSel.addEventListener('change', syncGroupAndSubjectDropdowns);
+        gradeSel.addEventListener('change', syncGroupAndSubjectDropdowns);
+        groupSel.addEventListener('change', syncSubjectDropdownOnly);
+
+        const fileInput = document.getElementById('paperPdfFile');
+        const statusEl = document.getElementById('pdfUploadStatus');
+
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) {
+            state.uploadedPdfDataUrl = '';
+            state.uploadedPdfName = '';
+            statusEl.textContent = '.pdf fayl seçilməyib.';
+            return;
+          }
+
+          const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+          if (file.size > 3.5 * 1024 * 1024) {
+            statusEl.innerHTML = `<span style="color:var(--text-amber);font-weight:600;">Xəbərdarlıq: Fayl ${sizeMb} MB-dır. localStorage limitinə görə saxlanmaya bilər.</span>`;
+          } else {
+            statusEl.textContent = `Seçildi: ${file.name} (${sizeMb} MB)`;
+          }
+
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.uploadedPdfDataUrl = typeof reader.result === 'string' ? reader.result : '';
+            state.uploadedPdfName = file.name;
+          };
+          reader.onerror = () => {
+            showToast('PDF fayl oxunarkən xəta baş verdi.');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('addPaperForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const secVal = sectorSel.value;
+          const grVal = gradeSel.value;
+          const grpVal = groupSel.value;
+          const subjVal = subjectSel.value;
+          const yearVal = Number(document.getElementById('paperYear').value) || 2025;
+          const variantVal = document.getElementById('paperVariant').value;
+          const docTypeVal = document.getElementById('paperDocType').value;
+          const dateVal = document.getElementById('paperDate').value.trim();
+          const rawTitle = document.getElementById('paperTitle').value.trim();
+
+          const subjObj = getSubjectById(subjVal);
+          const finalTitle =
+            rawTitle ||
+            `${getGradeLabel(grVal, secVal)} · ${formatSubjectLabel(subjObj, secVal)} (${yearVal}, ${variantVal})`;
+
+          const newPaper = {
+            id: 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            sector: secVal,
+            grade: grVal,
+            groupId: grpVal,
+            subjectId: subjVal,
+            year: yearVal,
+            variant: variantVal,
+            docType: docTypeVal,
+            examDate: dateVal,
+            title: finalTitle,
+            pdfDataUrl: state.uploadedPdfDataUrl || '',
+            pdfName: state.uploadedPdfName || ''
+          };
+
+          state.papers.unshift(newPaper);
+          persistPapers();
+          showToast('İmtahan materialı yadda saxlanıldı.');
+          renderAdminView(document.getElementById('viewContainer'));
+        });
+
+        host.querySelectorAll('[data-delete-paper]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-paper');
+            state.papers = state.papers.filter((item) => item.id !== id);
+            persistPapers();
+            showToast('Material silindi.');
+            renderAdminView(document.getElementById('viewContainer'));
+          });
+        });
+      }
+
+      function renderAdminNotesTab(host) {
+        const defaultSector = 'az';
+        const defaultGrade = '9';
+        const initialGroups = getGroupsForSectorAndGrade(defaultSector, defaultGrade);
+        const initialGroup = initialGroups[0] ? initialGroups[0].id : 'BURAXILIS';
+        const initialSubjects = getSubjectsForContext(defaultSector, defaultGrade, initialGroup);
+
+        host.innerHTML = `
+          <div class="admin-layout">
+            <div class="admin-form-card">
+              <h3>Yeni qeyd / конспект əlavə et</h3>
+              <form id="addNoteForm" class="form-stack">
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="noteSector">Bölmə / Сектор</label>
+                    <select id="noteSector" class="select-control" required>
+                      <option value="az">Azərbaycan bölməsi (az)</option>
+                      <option value="ru">Русский сектор (ru)</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="noteGrade">Sinif / Класс</label>
+                    <select id="noteGrade" class="select-control" required>
+                      <option value="9">9-cu sinif / 9 класс</option>
+                      <option value="11">11-ci sinif / 11 класс</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="noteGroup">Qrup / İmtahan növü</label>
+                  <select id="noteGroup" class="select-control" required></select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="noteSubject">Fənn / Предмет</label>
+                  <select id="noteSubject" class="select-control" required>
+                    ${initialSubjects
+                      .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, defaultSector))}</option>`)
+                      .join('')}
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="noteTitle">Qeyd başlığı</label>
+                  <input type="text" id="noteTitle" class="input-control" placeholder="Məsələn: Kvadrat tənliklər və Viyet teoremi" required />
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="noteSummary">Qısa izah / məzmun</label>
+                  <textarea id="noteSummary" class="textarea-control" placeholder="Əsas qayda, düstur və ya izahı yazın..." required></textarea>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="noteKeypoints">Əsas bəndlər (hər sətirdə bir bənd, istəyə bağlı)</label>
+                  <textarea id="noteKeypoints" class="textarea-control" style="min-height:76px;" placeholder="1-ci vacib bənd&#10;2-ci vacib bənd"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Qeydi yadda saxla</button>
+              </form>
+            </div>
+
+            <div class="admin-list-card">
+              <h3>Mövcud qeydlər (${state.notes.length})</h3>
+              <div class="admin-items-stack">
+                ${
+                  state.notes.length === 0
+                    ? `<div class="empty-state"><div class="empty-state-title">Qeyd yoxdur</div></div>`
+                    : state.notes
+                        .map((n) => {
+                          const grp = GROUPS[n.groupId];
+                          const subj = getSubjectById(n.subjectId);
+                          const grText = n.grade ? `${escapeHtml(getGradeLabel(n.grade, n.sector))} · ` : '';
+                          return `
+                            <div class="admin-item-row">
+                              <div>
+                                <div class="admin-item-title">${escapeHtml(n.title)}</div>
+                                <div class="admin-item-sub">
+                                  ${n.sector.toUpperCase()} · ${grText}${escapeHtml(getGroupLabel(grp, n.sector))} · ${escapeHtml(formatSubjectLabel(subj, n.sector))}
+                                </div>
+                              </div>
+                              <button type="button" class="btn btn-danger-soft btn-sm" data-delete-note="${escapeHtml(n.id)}">Sil</button>
+                            </div>
+                          `;
+                        })
+                        .join('')
+                }
+              </div>
+            </div>
+          </div>
+        `;
+
+        const noteSectorSel = document.getElementById('noteSector');
+        const noteGradeSel = document.getElementById('noteGrade');
+        const noteGroupSel = document.getElementById('noteGroup');
+        const noteSubjectSel = document.getElementById('noteSubject');
+
+        function refreshNoteGroupsAndSubjects() {
+          const secVal = noteSectorSel.value;
+          const grVal = noteGradeSel.value;
+          const validGroups = getGroupsForSectorAndGrade(secVal, grVal);
+          noteGroupSel.innerHTML = validGroups
+            .map((g) => `<option value="${g.id}">${escapeHtml(getGroupLabel(g, secVal))}</option>`)
+            .join('');
+
+          const chosenGroupId = validGroups[0] ? validGroups[0].id : 'BURAXILIS';
+          const validSubjects = getSubjectsForContext(secVal, grVal, chosenGroupId);
+          noteSubjectSel.innerHTML = validSubjects
+            .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, secVal))}</option>`)
+            .join('');
+        }
+
+        function refreshNoteSubjectsOnly() {
+          const secVal = noteSectorSel.value;
+          const grVal = noteGradeSel.value;
+          const chosenGroupId = noteGroupSel.value;
+          const validSubjects = getSubjectsForContext(secVal, grVal, chosenGroupId);
+          noteSubjectSel.innerHTML = validSubjects
+            .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, secVal))}</option>`)
+            .join('');
+        }
+
+        refreshNoteGroupsAndSubjects();
+        noteSectorSel.addEventListener('change', refreshNoteGroupsAndSubjects);
+        noteGradeSel.addEventListener('change', refreshNoteGroupsAndSubjects);
+        noteGroupSel.addEventListener('change', refreshNoteSubjectsOnly);
+
+        document.getElementById('addNoteForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const secVal = noteSectorSel.value;
+          const grVal = noteGradeSel.value;
+          const grpVal = noteGroupSel.value;
+          const subjVal = noteSubjectSel.value;
+          const titleVal = document.getElementById('noteTitle').value.trim();
+          const summaryVal = document.getElementById('noteSummary').value.trim();
+          const rawPoints = document.getElementById('noteKeypoints').value;
+
+          const keypoints = rawPoints
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean);
+
+          const newNote = {
+            id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            sector: secVal,
+            grade: grVal,
+            groupId: grpVal,
+            subjectId: subjVal,
+            title: titleVal,
+            summary: summaryVal,
+            keypoints
+          };
+
+          state.notes.unshift(newNote);
+          persistNotes();
+          showToast('Qeyd yadda saxlanıldı.');
+          renderAdminView(document.getElementById('viewContainer'));
+        });
+
+        host.querySelectorAll('[data-delete-note]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-note');
+            state.notes = state.notes.filter((item) => item.id !== id);
+            persistNotes();
+            showToast('Qeyd silindi.');
+            renderAdminView(document.getElementById('viewContainer'));
+          });
+        });
+      }
+
+      /* ======================================================================
+         PDF MODAL VIEWER & DOWNLOAD HELPERS
+         ====================================================================== */
+      let activeModalPaper = null;
+      let activeModalBlobUrl = null;
+      let modalRenderToken = 0;
+
+      function revokeActiveModalBlobUrl() {
+        if (activeModalBlobUrl) {
+          try {
+            URL.revokeObjectURL(activeModalBlobUrl);
+          } catch (_) {}
+          activeModalBlobUrl = null;
+        }
+      }
+
+      function dataUrlToUint8Array(dataUrl) {
+        if (!dataUrl || typeof dataUrl !== 'string') return null;
+        const commaIdx = dataUrl.indexOf(',');
+        if (commaIdx === -1) return null;
+        const header = dataUrl.slice(0, commaIdx);
+        const payload = dataUrl.slice(commaIdx + 1);
+        if (header.includes(';base64')) {
+          const binary = atob(payload);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return bytes;
+        }
+        const decoded = decodeURIComponent(payload);
+        const bytes = new Uint8Array(decoded.length);
+        for (let i = 0; i < decoded.length; i++) {
+          bytes[i] = decoded.charCodeAt(i) & 0xff;
+        }
+        return bytes;
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const bytes = dataUrlToUint8Array(dataUrl);
+        if (!bytes) return null;
+        return new Blob([bytes], { type: 'application/pdf' });
+      }
+
+      let pdfJsLoadPromise = null;
+      function loadPdfJsLibrary() {
+        if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
+          return Promise.resolve(window.pdfjsLib);
+        }
+        if (pdfJsLoadPromise) return pdfJsLoadPromise;
+
+        pdfJsLoadPromise = new Promise((resolve) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          script.async = true;
+          script.onload = () => {
+            if (window.pdfjsLib) {
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+              resolve(window.pdfjsLib);
+            } else {
+              resolve(null);
+            }
+          };
+          script.onerror = () => resolve(null);
+          document.head.appendChild(script);
+        });
+
+        return pdfJsLoadPromise;
+      }
+
+      function renderBuiltInPreviewSheet(paper, isRu, reasonText) {
+        const subj = getSubjectById(paper.subjectId);
+        const gradeLabel = getGradeLabel(paper.grade, paper.sector);
+        const groupLabel = getGroupLabel(GROUPS[paper.groupId], paper.sector);
+        const subjectLabel = formatSubjectLabel(subj, paper.sector);
+        const docLabel = formatDocType(paper.docType, paper.sector);
+
+        return `
+          <div class="pdf-preview-sheet">
+            <div class="pdf-preview-sheet-header">
+              <span class="choice-tag highlight">${isRu ? 'ВСТРОЕННЫЙ ПРЕДПРОСМОТР // PDF' : 'DAXİLİ ÖN BAXIŞ // PDF'}</span>
+              <h4 style="font-size:18px;margin-top:10px;">${escapeHtml(paper.title || subjectLabel)}</h4>
+              ${
+                reasonText
+                  ? `<p style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">${escapeHtml(reasonText)}</p>`
+                  : ''
+              }
+            </div>
+            <div class="pdf-preview-grid">
+              <div><strong>${isRu ? 'Сектор:' : 'Bölmə:'}</strong> ${escapeHtml(SECTORS[paper.sector]?.name || paper.sector)}</div>
+              <div><strong>${isRu ? 'Класс:' : 'Sinif:'}</strong> ${escapeHtml(gradeLabel)}</div>
+              <div><strong>${isRu ? 'Группа:' : 'Qrup:'}</strong> ${escapeHtml(groupLabel)}</div>
+              <div><strong>${isRu ? 'Предмет:' : 'Fənn:'}</strong> ${escapeHtml(subjectLabel)}</div>
+              <div><strong>${isRu ? 'Год:' : 'İl:'}</strong> ${escapeHtml(paper.year)}</div>
+              <div><strong>${isRu ? 'Вариант:' : 'Variant:'}</strong> ${escapeHtml(paper.variant || 'A')}</div>
+              <div><strong>${isRu ? 'Тип:' : 'Növ:'}</strong> ${escapeHtml(docLabel)}</div>
+              <div><strong>${isRu ? 'Файл:' : 'Fayl:'}</strong> ${escapeHtml(paper.pdfName || (isRu ? 'Не прикреплен' : 'Əlavə edilməyib'))}</div>
+            </div>
+            <p style="font-size:13.5px;color:var(--text-secondary);">
+              ${
+                isRu
+                  ? 'Вы можете открыть документ в новой вкладке или скачать его напрямую с помощью кнопок на панели выше.'
+                  : 'Sənədi yeni pəncərədə aça və ya yuxarı paneldəki düymə ilə birbaşa cihazınıza yükləyə bilərsiniz.'
+              }
+            </p>
+          </div>
+        `;
+      }
+
+      async function renderPdfPagesWithPdfJs(bytes, token, bodyEl, paper, isRu) {
+        const pdfjsLib = await loadPdfJsLibrary();
+        if (token !== modalRenderToken) return false;
+        if (!pdfjsLib || !bytes || bytes.length === 0) return false;
+
+        const loadingTask = pdfjsLib.getDocument({ data: bytes.slice(0) });
+        const pdfDoc = await loadingTask.promise;
+        if (token !== modalRenderToken) return false;
+
+        const totalPages = pdfDoc.numPages || 1;
+        const maxPagesToRender = Math.min(totalPages, 12);
+
+        bodyEl.innerHTML = `
+          <div class="pdf-status-bar">
+            <span>
+              ${
+                isRu
+                  ? `Рендеринг PDF.js · Страниц: ${totalPages}${totalPages > maxPagesToRender ? ` (показаны первые ${maxPagesToRender})` : ''}`
+                  : `PDF.js görüntü · Səhifə sayı: ${totalPages}${totalPages > maxPagesToRender ? ` (ilk ${maxPagesToRender} səhifə göstərilir)` : ''}`
+              }
+            </span>
+            <span>${escapeHtml(paper.pdfName || 'document.pdf')}</span>
+          </div>
+          <div class="pdf-canvas-viewport" id="pdfCanvasViewport"></div>
+        `;
+
+        const viewportHost = document.getElementById('pdfCanvasViewport');
+        const containerWidth = Math.max(300, (viewportHost.clientWidth || 820) - 48);
+
+        for (let pageNum = 1; pageNum <= maxPagesToRender; pageNum++) {
+          if (token !== modalRenderToken) return false;
+          const page = await pdfDoc.getPage(pageNum);
+          if (token !== modalRenderToken) return false;
+
+          const baseViewport = page.getViewport({ scale: 1 });
+          const scale = Math.min(2, Math.max(0.75, containerWidth / baseViewport.width));
+          const scaledViewport = page.getViewport({ scale });
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'pdf-page-canvas';
+          canvas.width = Math.floor(scaledViewport.width);
+          canvas.height = Math.floor(scaledViewport.height);
+          viewportHost.appendChild(canvas);
+
+          const ctx = canvas.getContext('2d');
+          await page.render({ canvasContext: ctx, viewport: scaledViewport }).promise;
+        }
+
+        return true;
+      }
+
+      function renderFallbackObjectOrDataUrl(paper, bodyEl, isRu) {
+        revokeActiveModalBlobUrl();
+        const blob = dataUrlToBlob(paper.pdfDataUrl);
+        let viewerSrc = paper.pdfDataUrl;
+        if (blob) {
+          activeModalBlobUrl = URL.createObjectURL(blob);
+          viewerSrc = activeModalBlobUrl;
+        }
+
+        const fallbackSheet = renderBuiltInPreviewSheet(
+          paper,
+          isRu,
+          isRu
+            ? 'Если встроенный просмотрщик заблокирован браузером, используйте кнопки «Открыть в новой вкладке» или «Скачать».'
+            : 'Brauzer daxili baxışı bloklayarsa, «Yeni pəncərədə aç» və ya «Yüklə» düymələrindən istifadə edin.'
+        );
+
+        bodyEl.innerHTML = `
+          <object data="${viewerSrc}" type="application/pdf" class="pdf-frame">
+            ${fallbackSheet}
+          </object>
+        `;
+      }
+
+      async function openPdfModal(paperId) {
+        const paper = state.papers.find((p) => p.id === paperId);
+        if (!paper) return;
+        activeModalPaper = paper;
+        const renderToken = ++modalRenderToken;
+
+        const isRu = isRuSector(paper.sector);
+        const subj = getSubjectById(paper.subjectId);
+        const gradeLabel = getGradeLabel(paper.grade, paper.sector);
+        const backdrop = document.getElementById('pdfModalBackdrop');
+        const titleEl = document.getElementById('pdfModalTitle');
+        const subEl = document.getElementById('pdfModalSubtitle');
+        const bodyEl = document.getElementById('pdfModalBody');
+        const openTabBtn = document.getElementById('pdfOpenTabBtn');
+        const downloadBtn = document.getElementById('pdfDownloadBtn');
+        const closeBtn = document.getElementById('pdfCloseBtn');
+
+        openTabBtn.textContent = isRu ? 'Открыть в новой вкладке' : 'Yeni pəncərədə aç';
+        downloadBtn.textContent = isRu ? 'Скачать' : 'Yüklə';
+        closeBtn.textContent = isRu ? 'Закрыть ✕' : 'Bağla ✕';
+        closeBtn.setAttribute('aria-label', isRu ? 'Закрыть' : 'Bağla');
+
+        titleEl.textContent = paper.title || formatSubjectLabel(subj, paper.sector);
+        subEl.textContent = `${gradeLabel} · ${paper.year} · ${isRu ? 'Вариант' : 'Variant'} ${paper.variant || 'A'} · ${formatDocType(paper.docType, paper.sector)}`;
+
+        backdrop.classList.add('open');
+
+        if (!paper.pdfDataUrl) {
+          openTabBtn.disabled = true;
+          downloadBtn.disabled = true;
+          bodyEl.innerHTML = `
+            <div class="no-pdf-box">
+              <h4>${isRu ? 'PDF файл не прикреплен' : 'PDF fayl əlavə edilməyib'}</h4>
+              <p>
+                ${
+                  isRu
+                    ? 'К этой записи архива пока не прикреплен локальный PDF-документ. Вы можете добавить новый материал с PDF-файлом в разделе Admin.'
+                    : 'Bu arxiv qeydinə hələ lokal .pdf sənədi yüklənməyib. Admin paneldən yeni sənəd əlavə edərkən .pdf fayl seçə bilərsiniz.'
+                }
+              </p>
+              <button type="button" class="btn btn-primary btn-sm" id="modalGoAdminBtn">
+                ${isRu ? 'Перейти в Admin' : 'Admin panelə keç'}
+              </button>
+            </div>
+            ${renderBuiltInPreviewSheet(paper, isRu, '')}
+          `;
+          const goAdmin = document.getElementById('modalGoAdminBtn');
+          if (goAdmin) {
+            goAdmin.addEventListener('click', () => {
+              closePdfModal();
+              navigateTo('admin');
+            });
+          }
+          return;
+        }
+
+        openTabBtn.disabled = false;
+        downloadBtn.disabled = false;
+        bodyEl.innerHTML = renderBuiltInPreviewSheet(
+          paper,
+          isRu,
+          isRu ? 'Загрузка PDF-документа...' : 'PDF sənəd yüklənir...'
+        );
+
+        try {
+          const bytes = dataUrlToUint8Array(paper.pdfDataUrl);
+          const rendered = await renderPdfPagesWithPdfJs(bytes, renderToken, bodyEl, paper, isRu);
+          if (renderToken !== modalRenderToken) return;
+          if (!rendered) {
+            renderFallbackObjectOrDataUrl(paper, bodyEl, isRu);
+          }
+        } catch (err) {
+          if (renderToken !== modalRenderToken) return;
+          console.warn('PDF.js render fallback:', err);
+          renderFallbackObjectOrDataUrl(paper, bodyEl, isRu);
+        }
+      }
+
+      function closePdfModal() {
+        modalRenderToken++;
+        revokeActiveModalBlobUrl();
+        const backdrop = document.getElementById('pdfModalBackdrop');
+        const bodyEl = document.getElementById('pdfModalBody');
+        backdrop.classList.remove('open');
+        bodyEl.innerHTML = '';
+        activeModalPaper = null;
+      }
+
+      function downloadPaperPdf(paperId) {
+        const paper = state.papers.find((p) => p.id === paperId) || activeModalPaper;
+        if (!paper || !paper.pdfDataUrl) {
+          showToast('PDF fayl tapılmadı / PDF-файл не найден.');
+          return;
+        }
+        try {
+          const blob = dataUrlToBlob(paper.pdfDataUrl);
+          const url = blob ? URL.createObjectURL(blob) : paper.pdfDataUrl;
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = paper.pdfName || `${paper.id || 'sualxana-material'}.pdf`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          if (blob) {
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+          }
+        } catch (err) {
+          console.error('Download failed:', err);
+          showToast('Faylı yükləmək mümkün olmadı / Не удалось скачать файл.');
+        }
+      }
+
+      /* ======================================================================
+         GLOBAL EVENT LISTENERS & INITIALIZATION
+         ====================================================================== */
+      function bindGlobalEvents() {
+        document.getElementById('brandHomeBtn').addEventListener('click', () => {
+          navigateTo('home', { sector: null, mode: null, grade: null, groupId: null, subjectId: null });
+        });
+
+        document.getElementById('navAdminBtn').addEventListener('click', () => {
+          navigateTo('admin');
+        });
+
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+        });
+
+        document.getElementById('pdfCloseBtn').addEventListener('click', closePdfModal);
+
+        document.getElementById('pdfModalBackdrop').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) {
+            closePdfModal();
+          }
+        });
+
+        document.getElementById('pdfOpenTabBtn').addEventListener('click', () => {
+          if (activeModalPaper && activeModalPaper.pdfDataUrl) {
+            const blob = dataUrlToBlob(activeModalPaper.pdfDataUrl);
+            const targetUrl = blob ? URL.createObjectURL(blob) : activeModalPaper.pdfDataUrl;
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            if (blob) {
+              setTimeout(() => URL.revokeObjectURL(targetUrl), 10000);
+            }
+          }
+        });
+
+        document.getElementById('pdfDownloadBtn').addEventListener('click', () => {
+          if (activeModalPaper) {
+            downloadPaperPdf(activeModalPaper.id);
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closePdfModal();
+          }
+        });
+
+        document.getElementById('viewContainer').addEventListener('click', (e) => {
+          if (e.target && e.target.id === 'fallbackGoAdminBtn') {
+            state.adminTab = 'notes';
+            navigateTo('admin');
+          }
+        });
+      }
+
+      function init() {
+        applyTheme(state.theme);
+        loadStateFromStorage();
+        bindGlobalEvents();
+        updateHeaderActiveStates();
+        renderBreadcrumb();
+        renderCurrentView();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
