@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & THEME VARIABLES (SQUARE EDITORIAL ARCHIVE)
+       1. DESIGN TOKENS & THEMARE VIABLES (SQUARE EDITORIAL ARCHIVE)
        ========================================================================== */
     :root {
       --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -101,12 +101,17 @@
       border-radius: 0px;
     }
 
-    html {
-      scroll-behavior: auto;
-      -webkit-text-size-adjust: 100%;
+    ::selection {
+      background: #ededed;
+      color: #111111;
     }
 
-    body {
+    [data-theme="dark"] ::selection {
+      background: #2a2d33;
+      color: #f2f1ed;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
       font-family: var(--font-body);
