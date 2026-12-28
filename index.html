@@ -906,118 +906,7 @@
     }
 
     /* ==========================================================================
-       9. ADMIN PANEL
-       ========================================================================== */
-    .admin-tabs {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 12px;
-    }
-
-    .admin-tab-list {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .admin-tab-btn {
-      padding: 8px 14px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      transition: all var(--transition-fast);
-    }
-
-    .admin-tab-btn.active {
-      background-color: var(--accent-primary);
-      color: var(--accent-contrast);
-      border-color: var(--border-strong);
-    }
-
-    .admin-layout {
-      display: grid;
-      grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .admin-form-card,
-    .admin-list-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 18px;
-    }
-
-    .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      margin-top: 14px;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .file-upload-box {
-      border: 1px dashed var(--border-strong);
-      padding: 11px;
-      background-color: var(--bg-canvas);
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .file-upload-hint {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .admin-items-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 14px;
-      max-height: 620px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .admin-item-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 13px;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-canvas);
-    }
-
-    .admin-item-title {
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .admin-item-sub {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    /* ==========================================================================
-       10. EMPTY STATE, TOAST & PDF MODAL VIEWER
+       9. EMPTY STATE, TOAST & PDF MODAL VIEWER
        ========================================================================== */
     .empty-state {
       background-color: var(--bg-surface);
@@ -1215,7 +1104,7 @@
     }
 
     /* ==========================================================================
-       11. RESPONSIVE RULES
+       10. RESPONSIVE RULES
        ========================================================================== */
     @media (max-width: 960px) {
       .filter-grid {
@@ -1223,9 +1112,6 @@
       }
       .filter-grid .field-search {
         grid-column: 1 / -1;
-      }
-      .admin-layout {
-        grid-template-columns: 1fr;
       }
       .card-grid-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1248,8 +1134,7 @@
       .sector-grid,
       .card-grid-2,
       .card-grid-3,
-      .filter-grid,
-      .form-row-2 {
+      .filter-grid {
         grid-template-columns: 1fr;
       }
       .hero-block {
@@ -1270,7 +1155,7 @@
 </head>
 <body>
   <!-- ========================================================================
-       TOP HEADER (Minimal: Brand Logo, Admin, Theme Toggle)
+       TOP HEADER (Minimal: Brand Logo, Theme Toggle)
        ======================================================================== -->
   <header class="site-header" role="banner">
     <div class="header-inner">
@@ -1290,14 +1175,6 @@
       </button>
 
       <nav class="header-actions" aria-label="Əsas naviqasiya">
-        <button type="button" class="nav-pill-btn" id="navAdminBtn" data-route="admin">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-          <span class="nav-pill-label">Admin</span>
-        </button>
-
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Rəng rejimini dəyiş" title="Rəng rejimini dəyiş">
           <span id="themeIconSlot"></span>
         </button>
@@ -1952,11 +1829,8 @@
           docType: 'ALL'
         },
 
-        adminTab: 'papers',
         papers: [],
-        notes: [],
-        uploadedPdfDataUrl: '',
-        uploadedPdfName: ''
+        notes: []
       };
 
       function normalizePaperRecord(p) {
@@ -1993,14 +1867,6 @@
           state.notes = getDefaultNotes();
           safeWriteStorage(STORAGE_KEYS.NOTES, state.notes);
         }
-      }
-
-      function persistPapers() {
-        safeWriteStorage(STORAGE_KEYS.PAPERS, state.papers);
-      }
-
-      function persistNotes() {
-        safeWriteStorage(STORAGE_KEYS.NOTES, state.notes);
       }
 
       /* ======================================================================
@@ -2058,14 +1924,9 @@
           state.archiveFilters = { query: '', year: 'ALL', variant: 'ALL', docType: 'ALL' };
         }
 
-        updateHeaderActiveStates();
         renderBreadcrumb();
         renderCurrentView();
         window.scrollTo({ top: 0, behavior: 'auto' });
-      }
-
-      function updateHeaderActiveStates() {
-        document.getElementById('navAdminBtn').classList.toggle('active', state.route === 'admin');
       }
 
       function renderBreadcrumb() {
@@ -2076,13 +1937,6 @@
 
         if (state.route === 'home') {
           crumbs.push({ label: 'Ana səhifə', active: true, onClick: null });
-        } else if (state.route === 'admin') {
-          crumbs.push({
-            label: 'Ana səhifə',
-            active: false,
-            onClick: () => navigateTo('home', { sector: null, mode: null, grade: null, groupId: null, subjectId: null })
-          });
-          crumbs.push({ label: 'Admin Panel', active: true });
         } else if (state.sector) {
           const sec = SECTORS[state.sector];
           crumbs.push({
@@ -2153,8 +2007,7 @@
           groups: () => navigateTo('grades', { groupId: null, subjectId: null }),
           subjects: () => navigateTo('groups', { subjectId: null }),
           archive: () => navigateTo('subjects', { subjectId: null }),
-          notes: () => navigateTo('subjects', { subjectId: null }),
-          admin: () => navigateTo('home')
+          notes: () => navigateTo('subjects', { subjectId: null })
         };
 
         if (backMap[state.route]) {
@@ -2193,9 +2046,6 @@
             break;
           case 'notes':
             renderNotesView(container);
-            break;
-          case 'admin':
-            renderAdminView(container);
             break;
           default:
             renderHomeView(container);
@@ -2699,8 +2549,8 @@
                   <p>
                     ${
                       isRu
-                        ? 'Измените параметры фильтрации или добавьте документ в разделе Admin.'
-                        : 'Axtarış sözünü və ya filtrləri dəyişin və ya Admin bölməsindən yeni sənəd əlavə edin.'
+                        ? 'Измените параметры поиска или фильтров.'
+                        : 'Axtarış sözünü və ya filtrləri dəyişin.'
                     }
                   </p>
                 </div>
@@ -2878,8 +2728,8 @@
           : `Başlanğıc qeyd: ${subjLabel}`;
 
         const summary = isRu
-          ? `Для выбранного раздела (${gradeLabel} · ${grpLabel} · ${subjLabel}) пока нет пользовательских конспектов. Используйте этот стартовый конспект для повторения ключевых понятий и формул либо добавьте свой конспект через Admin.`
-          : `Seçilmiş bölmə (${gradeLabel} · ${grpLabel} · ${subjLabel}) üçün hələ xüsusi qeyd əlavə edilməyib. Əsas anlayış və düsturları təkrarlamaq üçün bu başlanğıc qeyddən istifadə edin və ya Admin panelindən yeni qeyd əlavə edin.`;
+          ? `Для выбранного раздела (${gradeLabel} · ${grpLabel} · ${subjLabel}) пока нет пользовательских конспектов. Используйте этот стартовый конспект для повторения ключевых понятий и формул.`
+          : `Seçilmiş bölmə (${gradeLabel} · ${grpLabel} · ${subjLabel}) üçün hələ xüsusi qeyd əlavə edilməyib. Əsas anlayış və düsturları təkrarlamaq üçün bu başlanğıc qeyddən istifadə edin.`;
 
         const bullets = isRu
           ? [
@@ -2904,474 +2754,9 @@
               <ul class="note-keypoints">
                 ${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
               </ul>
-              <div>
-                <button type="button" class="btn btn-secondary btn-sm" id="fallbackGoAdminBtn">
-                  ${isRu ? 'Добавить конспект в Admin' : 'Admin paneldə qeyd əlavə et'}
-                </button>
-              </div>
             </article>
           </div>
         `;
-      }
-
-      /* --- 8. ADMIN PANEL VIEW --- */
-      function renderAdminView(container) {
-        const isPapersTab = state.adminTab === 'papers';
-
-        container.innerHTML = `
-          <div class="view-header">
-            <div>
-              <h2 class="view-title">Admin Panel</h2>
-              <p class="view-subtitle">İmtahan sənədlərini və qeydləri idarə edin. Bütün dəyişikliklər brauzer yaddaşında (localStorage) saxlanılır.</p>
-            </div>
-          </div>
-
-          <div class="admin-tabs">
-            <div class="admin-tab-list" role="tablist">
-              <button type="button" class="admin-tab-btn ${isPapersTab ? 'active' : ''}" id="adminTabPapersBtn" role="tab" aria-selected="${isPapersTab}">
-                Materiallar / Материалы (${state.papers.length})
-              </button>
-              <button type="button" class="admin-tab-btn ${!isPapersTab ? 'active' : ''}" id="adminTabNotesBtn" role="tab" aria-selected="${!isPapersTab}">
-                Qeydlər / Конспекты (${state.notes.length})
-              </button>
-            </div>
-
-            <button type="button" class="btn btn-ghost btn-sm" id="resetDefaultsBtn">
-              Standart nümunələrə qaytar
-            </button>
-          </div>
-
-          <div id="adminTabContent"></div>
-        `;
-
-        document.getElementById('adminTabPapersBtn').addEventListener('click', () => {
-          state.adminTab = 'papers';
-          renderAdminView(container);
-        });
-
-        document.getElementById('adminTabNotesBtn').addEventListener('click', () => {
-          state.adminTab = 'notes';
-          renderAdminView(container);
-        });
-
-        document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
-          state.papers = getDefaultPapers();
-          state.notes = getDefaultNotes();
-          persistPapers();
-          persistNotes();
-          showToast('Standart materiallar və qeydlər bərpa edildi.');
-          renderAdminView(container);
-        });
-
-        const tabContent = document.getElementById('adminTabContent');
-        if (isPapersTab) {
-          renderAdminPapersTab(tabContent);
-        } else {
-          renderAdminNotesTab(tabContent);
-        }
-      }
-
-      function renderAdminPapersTab(host) {
-        state.uploadedPdfDataUrl = '';
-        state.uploadedPdfName = '';
-
-        host.innerHTML = `
-          <div class="admin-layout">
-            <div class="admin-form-card">
-              <h3>Yeni imtahan materialı əlavə et</h3>
-              <form id="addPaperForm" class="form-stack">
-                <div class="form-row-2">
-                  <div class="field-group">
-                    <label class="field-label" for="paperSector">Bölmə / Сектор</label>
-                    <select id="paperSector" class="select-control" required>
-                      <option value="az">Azərbaycan bölməsi (az)</option>
-                      <option value="ru">Русский сектор (ru)</option>
-                    </select>
-                  </div>
-
-                  <div class="field-group">
-                    <label class="field-label" for="paperGrade">Sinif / Класс</label>
-                    <select id="paperGrade" class="select-control" required>
-                      <option value="9">9-cu sinif / 9 класс</option>
-                      <option value="11">11-ci sinif / 11 класс</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="paperGroup">Qrup / İmtahan növü</label>
-                  <select id="paperGroup" class="select-control" required></select>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="paperSubject">Fənn / Предмет</label>
-                  <select id="paperSubject" class="select-control" required></select>
-                </div>
-
-                <div class="form-row-2">
-                  <div class="field-group">
-                    <label class="field-label" for="paperYear">İl / Год</label>
-                    <input type="number" id="paperYear" class="input-control" min="2015" max="2030" value="2025" required />
-                  </div>
-
-                  <div class="field-group">
-                    <label class="field-label" for="paperVariant">Variant / Вариант</label>
-                    <select id="paperVariant" class="select-control">
-                      <option value="A">A</option>
-                      <option value="B">B</option>
-                      <option value="C">C</option>
-                      <option value="D">D</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="form-row-2">
-                  <div class="field-group">
-                    <label class="field-label" for="paperDocType">Sənəd növü / Тип</label>
-                    <select id="paperDocType" class="select-control">
-                      <option value="BOOKLET">Sual kitabçası / Буклет вопросов</option>
-                      <option value="KEYS">Cavab açarı / Ключ ответов</option>
-                    </select>
-                  </div>
-
-                  <div class="field-group">
-                    <label class="field-label" for="paperDate">İmtahan tarixi (istəyə bağlı)</label>
-                    <input type="date" id="paperDate" class="input-control" />
-                  </div>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="paperTitle">Başlıq (istəyə bağlı)</label>
-                  <input type="text" id="paperTitle" class="input-control" placeholder="Məsələn: 9-cu sinif Buraxılış — Riyaziyyat" />
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="paperPdfFile">PDF fayl əlavə et (istəyə bağlı)</label>
-                  <div class="file-upload-box">
-                    <input type="file" id="paperPdfFile" accept="application/pdf,.pdf" />
-                    <div class="file-upload-hint" id="pdfUploadStatus">
-                      .pdf fayl seçilməyib (böyük fayllarda brauzer localStorage limiti nəzərə alınır).
-                    </div>
-                  </div>
-                </div>
-
-                <button type="submit" class="btn btn-primary">Materialı saxla</button>
-              </form>
-            </div>
-
-            <div class="admin-list-card">
-              <h3>Mövcud materiallar (${state.papers.length})</h3>
-              <div class="admin-items-stack">
-                ${
-                  state.papers.length === 0
-                    ? `<div class="empty-state"><div class="empty-state-title">Material yoxdur</div></div>`
-                    : state.papers
-                        .map((p) => {
-                          const sObj = getSubjectById(p.subjectId);
-                          const gObj = GROUPS[p.groupId];
-                          return `
-                            <div class="admin-item-row">
-                              <div>
-                                <div class="admin-item-title">${escapeHtml(p.title || formatSubjectLabel(sObj, p.sector))}</div>
-                                <div class="admin-item-sub">
-                                  ${p.sector.toUpperCase()} · ${escapeHtml(getGradeLabel(p.grade, p.sector))} · ${escapeHtml(getGroupLabel(gObj, p.sector))} · ${escapeHtml(p.year)} · ${escapeHtml(p.variant)} · ${escapeHtml(formatDocType(p.docType, p.sector))}
-                                  ${p.pdfName ? ` · <em>${escapeHtml(p.pdfName)}</em>` : ''}
-                                </div>
-                              </div>
-                              <button type="button" class="btn btn-danger-soft btn-sm" data-delete-paper="${escapeHtml(p.id)}">Sil</button>
-                            </div>
-                          `;
-                        })
-                        .join('')
-                }
-              </div>
-            </div>
-          </div>
-        `;
-
-        const sectorSel = document.getElementById('paperSector');
-        const gradeSel = document.getElementById('paperGrade');
-        const groupSel = document.getElementById('paperGroup');
-        const subjectSel = document.getElementById('paperSubject');
-
-        function syncGroupAndSubjectDropdowns() {
-          const secVal = sectorSel.value;
-          const grVal = gradeSel.value;
-          const validGroups = getGroupsForSectorAndGrade(secVal, grVal);
-          groupSel.innerHTML = validGroups
-            .map((g) => `<option value="${g.id}">${escapeHtml(getGroupLabel(g, secVal))}</option>`)
-            .join('');
-
-          const chosenGroupId = validGroups[0] ? validGroups[0].id : 'BURAXILIS';
-          const validSubjects = getSubjectsForContext(secVal, grVal, chosenGroupId);
-          subjectSel.innerHTML = validSubjects
-            .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, secVal))}</option>`)
-            .join('');
-        }
-
-        function syncSubjectDropdownOnly() {
-          const secVal = sectorSel.value;
-          const grVal = gradeSel.value;
-          const chosenGroupId = groupSel.value;
-          const validSubjects = getSubjectsForContext(secVal, grVal, chosenGroupId);
-          subjectSel.innerHTML = validSubjects
-            .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, secVal))}</option>`)
-            .join('');
-        }
-
-        syncGroupAndSubjectDropdowns();
-        sectorSel.addEventListener('change', syncGroupAndSubjectDropdowns);
-        gradeSel.addEventListener('change', syncGroupAndSubjectDropdowns);
-        groupSel.addEventListener('change', syncSubjectDropdownOnly);
-
-        const fileInput = document.getElementById('paperPdfFile');
-        const statusEl = document.getElementById('pdfUploadStatus');
-
-        fileInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) {
-            state.uploadedPdfDataUrl = '';
-            state.uploadedPdfName = '';
-            statusEl.textContent = '.pdf fayl seçilməyib.';
-            return;
-          }
-
-          const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-          if (file.size > 3.5 * 1024 * 1024) {
-            statusEl.innerHTML = `<span style="color:var(--text-amber);font-weight:600;">Xəbərdarlıq: Fayl ${sizeMb} MB-dır. localStorage limitinə görə saxlanmaya bilər.</span>`;
-          } else {
-            statusEl.textContent = `Seçildi: ${file.name} (${sizeMb} MB)`;
-          }
-
-          const reader = new FileReader();
-          reader.onload = () => {
-            state.uploadedPdfDataUrl = typeof reader.result === 'string' ? reader.result : '';
-            state.uploadedPdfName = file.name;
-          };
-          reader.onerror = () => {
-            showToast('PDF fayl oxunarkən xəta baş verdi.');
-          };
-          reader.readAsDataURL(file);
-        });
-
-        document.getElementById('addPaperForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const secVal = sectorSel.value;
-          const grVal = gradeSel.value;
-          const grpVal = groupSel.value;
-          const subjVal = subjectSel.value;
-          const yearVal = Number(document.getElementById('paperYear').value) || 2025;
-          const variantVal = document.getElementById('paperVariant').value;
-          const docTypeVal = document.getElementById('paperDocType').value;
-          const dateVal = document.getElementById('paperDate').value.trim();
-          const rawTitle = document.getElementById('paperTitle').value.trim();
-
-          const subjObj = getSubjectById(subjVal);
-          const finalTitle =
-            rawTitle ||
-            `${getGradeLabel(grVal, secVal)} · ${formatSubjectLabel(subjObj, secVal)} (${yearVal}, ${variantVal})`;
-
-          const newPaper = {
-            id: 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-            sector: secVal,
-            grade: grVal,
-            groupId: grpVal,
-            subjectId: subjVal,
-            year: yearVal,
-            variant: variantVal,
-            docType: docTypeVal,
-            examDate: dateVal,
-            title: finalTitle,
-            pdfDataUrl: state.uploadedPdfDataUrl || '',
-            pdfName: state.uploadedPdfName || ''
-          };
-
-          state.papers.unshift(newPaper);
-          persistPapers();
-          showToast('İmtahan materialı yadda saxlanıldı.');
-          renderAdminView(document.getElementById('viewContainer'));
-        });
-
-        host.querySelectorAll('[data-delete-paper]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-delete-paper');
-            state.papers = state.papers.filter((item) => item.id !== id);
-            persistPapers();
-            showToast('Material silindi.');
-            renderAdminView(document.getElementById('viewContainer'));
-          });
-        });
-      }
-
-      function renderAdminNotesTab(host) {
-        const defaultSector = 'az';
-        const defaultGrade = '9';
-        const initialGroups = getGroupsForSectorAndGrade(defaultSector, defaultGrade);
-        const initialGroup = initialGroups[0] ? initialGroups[0].id : 'BURAXILIS';
-        const initialSubjects = getSubjectsForContext(defaultSector, defaultGrade, initialGroup);
-
-        host.innerHTML = `
-          <div class="admin-layout">
-            <div class="admin-form-card">
-              <h3>Yeni qeyd / конспект əlavə et</h3>
-              <form id="addNoteForm" class="form-stack">
-                <div class="form-row-2">
-                  <div class="field-group">
-                    <label class="field-label" for="noteSector">Bölmə / Сектор</label>
-                    <select id="noteSector" class="select-control" required>
-                      <option value="az">Azərbaycan bölməsi (az)</option>
-                      <option value="ru">Русский сектор (ru)</option>
-                    </select>
-                  </div>
-
-                  <div class="field-group">
-                    <label class="field-label" for="noteGrade">Sinif / Класс</label>
-                    <select id="noteGrade" class="select-control" required>
-                      <option value="9">9-cu sinif / 9 класс</option>
-                      <option value="11">11-ci sinif / 11 класс</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="noteGroup">Qrup / İmtahan növü</label>
-                  <select id="noteGroup" class="select-control" required></select>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="noteSubject">Fənn / Предмет</label>
-                  <select id="noteSubject" class="select-control" required>
-                    ${initialSubjects
-                      .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, defaultSector))}</option>`)
-                      .join('')}
-                  </select>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="noteTitle">Qeyd başlığı</label>
-                  <input type="text" id="noteTitle" class="input-control" placeholder="Məsələn: Kvadrat tənliklər və Viyet teoremi" required />
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="noteSummary">Qısa izah / məzmun</label>
-                  <textarea id="noteSummary" class="textarea-control" placeholder="Əsas qayda, düstur və ya izahı yazın..." required></textarea>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="noteKeypoints">Əsas bəndlər (hər sətirdə bir bənd, istəyə bağlı)</label>
-                  <textarea id="noteKeypoints" class="textarea-control" style="min-height:76px;" placeholder="1-ci vacib bənd&#10;2-ci vacib bənd"></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-primary">Qeydi yadda saxla</button>
-              </form>
-            </div>
-
-            <div class="admin-list-card">
-              <h3>Mövcud qeydlər (${state.notes.length})</h3>
-              <div class="admin-items-stack">
-                ${
-                  state.notes.length === 0
-                    ? `<div class="empty-state"><div class="empty-state-title">Qeyd yoxdur</div></div>`
-                    : state.notes
-                        .map((n) => {
-                          const grp = GROUPS[n.groupId];
-                          const subj = getSubjectById(n.subjectId);
-                          const grText = n.grade ? `${escapeHtml(getGradeLabel(n.grade, n.sector))} · ` : '';
-                          return `
-                            <div class="admin-item-row">
-                              <div>
-                                <div class="admin-item-title">${escapeHtml(n.title)}</div>
-                                <div class="admin-item-sub">
-                                  ${n.sector.toUpperCase()} · ${grText}${escapeHtml(getGroupLabel(grp, n.sector))} · ${escapeHtml(formatSubjectLabel(subj, n.sector))}
-                                </div>
-                              </div>
-                              <button type="button" class="btn btn-danger-soft btn-sm" data-delete-note="${escapeHtml(n.id)}">Sil</button>
-                            </div>
-                          `;
-                        })
-                        .join('')
-                }
-              </div>
-            </div>
-          </div>
-        `;
-
-        const noteSectorSel = document.getElementById('noteSector');
-        const noteGradeSel = document.getElementById('noteGrade');
-        const noteGroupSel = document.getElementById('noteGroup');
-        const noteSubjectSel = document.getElementById('noteSubject');
-
-        function refreshNoteGroupsAndSubjects() {
-          const secVal = noteSectorSel.value;
-          const grVal = noteGradeSel.value;
-          const validGroups = getGroupsForSectorAndGrade(secVal, grVal);
-          noteGroupSel.innerHTML = validGroups
-            .map((g) => `<option value="${g.id}">${escapeHtml(getGroupLabel(g, secVal))}</option>`)
-            .join('');
-
-          const chosenGroupId = validGroups[0] ? validGroups[0].id : 'BURAXILIS';
-          const validSubjects = getSubjectsForContext(secVal, grVal, chosenGroupId);
-          noteSubjectSel.innerHTML = validSubjects
-            .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, secVal))}</option>`)
-            .join('');
-        }
-
-        function refreshNoteSubjectsOnly() {
-          const secVal = noteSectorSel.value;
-          const grVal = noteGradeSel.value;
-          const chosenGroupId = noteGroupSel.value;
-          const validSubjects = getSubjectsForContext(secVal, grVal, chosenGroupId);
-          noteSubjectSel.innerHTML = validSubjects
-            .map((s) => `<option value="${s.id}">${escapeHtml(formatSubjectLabel(s, secVal))}</option>`)
-            .join('');
-        }
-
-        refreshNoteGroupsAndSubjects();
-        noteSectorSel.addEventListener('change', refreshNoteGroupsAndSubjects);
-        noteGradeSel.addEventListener('change', refreshNoteGroupsAndSubjects);
-        noteGroupSel.addEventListener('change', refreshNoteSubjectsOnly);
-
-        document.getElementById('addNoteForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const secVal = noteSectorSel.value;
-          const grVal = noteGradeSel.value;
-          const grpVal = noteGroupSel.value;
-          const subjVal = noteSubjectSel.value;
-          const titleVal = document.getElementById('noteTitle').value.trim();
-          const summaryVal = document.getElementById('noteSummary').value.trim();
-          const rawPoints = document.getElementById('noteKeypoints').value;
-
-          const keypoints = rawPoints
-            .split(/\r?\n/)
-            .map((line) => line.trim())
-            .filter(Boolean);
-
-          const newNote = {
-            id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-            sector: secVal,
-            grade: grVal,
-            groupId: grpVal,
-            subjectId: subjVal,
-            title: titleVal,
-            summary: summaryVal,
-            keypoints
-          };
-
-          state.notes.unshift(newNote);
-          persistNotes();
-          showToast('Qeyd yadda saxlanıldı.');
-          renderAdminView(document.getElementById('viewContainer'));
-        });
-
-        host.querySelectorAll('[data-delete-note]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-delete-note');
-            state.notes = state.notes.filter((item) => item.id !== id);
-            persistNotes();
-            showToast('Qeyd silindi.');
-            renderAdminView(document.getElementById('viewContainer'));
-          });
-        });
       }
 
       /* ======================================================================
@@ -3595,23 +2980,13 @@
               <p>
                 ${
                   isRu
-                    ? 'К этой записи архива пока не прикреплен локальный PDF-документ. Вы можете добавить новый материал с PDF-файлом в разделе Admin.'
-                    : 'Bu arxiv qeydinə hələ lokal .pdf sənədi yüklənməyib. Admin paneldən yeni sənəd əlavə edərkən .pdf fayl seçə bilərsiniz.'
+                    ? 'К этой записи архива пока не прикреплен локальный PDF-документ.'
+                    : 'Bu arxiv qeydinə hələ lokal .pdf sənədi yüklənməyib.'
                 }
               </p>
-              <button type="button" class="btn btn-primary btn-sm" id="modalGoAdminBtn">
-                ${isRu ? 'Перейти в Admin' : 'Admin panelə keç'}
-              </button>
             </div>
             ${renderBuiltInPreviewSheet(paper, isRu, '')}
           `;
-          const goAdmin = document.getElementById('modalGoAdminBtn');
-          if (goAdmin) {
-            goAdmin.addEventListener('click', () => {
-              closePdfModal();
-              navigateTo('admin');
-            });
-          }
           return;
         }
 
@@ -3679,10 +3054,6 @@
           navigateTo('home', { sector: null, mode: null, grade: null, groupId: null, subjectId: null });
         });
 
-        document.getElementById('navAdminBtn').addEventListener('click', () => {
-          navigateTo('admin');
-        });
-
         document.getElementById('themeToggleBtn').addEventListener('click', () => {
           applyTheme(state.theme === 'dark' ? 'light' : 'dark');
         });
@@ -3717,20 +3088,12 @@
             closePdfModal();
           }
         });
-
-        document.getElementById('viewContainer').addEventListener('click', (e) => {
-          if (e.target && e.target.id === 'fallbackGoAdminBtn') {
-            state.adminTab = 'notes';
-            navigateTo('admin');
-          }
-        });
       }
 
       function init() {
         applyTheme(state.theme);
         loadStateFromStorage();
         bindGlobalEvents();
-        updateHeaderActiveStates();
         renderBreadcrumb();
         renderCurrentView();
       }
