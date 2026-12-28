@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sualxana — 9 və 11-ci Sinif İmtahan Arxivi və Qeydlər</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & THEMARE VIABLES (SQUARE EDITORIAL ARCHIVE)
+       1. DESIGN TOKENS & THEME VARIABLES (SQUARE EDITORIAL ARCHIVE)
        ========================================================================== */
     :root {
       --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -2210,6 +2211,13 @@
           <div class="hero-block">
             <div class="hero-eyebrow">Sualxana // İmtahan Arxivi və Qeydlər</div>
             <h1 class="hero-title">9 və 11-ci sinif imtahan kitabçaları, cavab açarları və mövzu qeydləri</h1>
+            <div class="hero-stats">
+              <div class="stat-chip"><strong>${state.papers.length}</strong> arxiv materialı</div>
+              <div class="stat-chip"><strong>${state.notes.length}</strong> qeyd</div>
+              <div class="stat-chip"><strong>9 &amp; 11-ci</strong> sinif proqramı</div>
+            </div>
+          </div>
+
           <div class="view-header">
             <div>
               <h2 class="view-title">Tədris bölməsini seçin</h2>
@@ -2729,7 +2737,7 @@
 
                           <div class="paper-actions">
                             <button type="button" class="btn btn-primary btn-sm" data-view-pdf="${escapeHtml(paper.id)}">
-                              View PDF
+                              ${isRu ? 'Смотреть PDF' : 'PDF-ə bax'}
                             </button>
                             ${
                               hasPdf
