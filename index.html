@@ -905,6 +905,24 @@
       margin-bottom: 4px;
     }
 
+    .note-images {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .note-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-canvas);
+    }
+
+    .note-img:hover {
+      border-color: var(--border-strong);
+    }
+
     /* ==========================================================================
        9. EMPTY STATE, TOAST & PDF MODAL VIEWER
        ========================================================================== */
@@ -1224,6 +1242,12 @@
     (function () {
       'use strict';
 
+      /* ======================================================================
+         DATABASE CONFIG (Supabase — Read-Only Publishable Key)
+         ====================================================================== */
+      const SUPABASE_URL = 'https://nesteigvpfzbmotlhycj.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_2foFIurqWkQUq17hGx5qeA_d5lxTNEc';
+
       const STORAGE_KEYS = {
         THEME: 'sualxana_v1_theme',
         PAPERS: 'sualxana_v2_papers',
@@ -1342,7 +1366,7 @@
       function normalizeGrade(grade) {
         if (grade === 'IX') return '9';
         if (grade === 'XI') return '11';
-        return grade === '11' ? '11' : '9';
+        return String(grade) === '11' ? '11' : '9';
       }
 
       function getGradeLabel(gradeKey, sector) {
@@ -1456,7 +1480,7 @@
       }
 
       /* ======================================================================
-         SEED DATA: EXAM PAPERS & STARTER NOTES
+         SEED DATA: EXAM PAPERS (FALLBACK) & STARTER NOTES
          ====================================================================== */
       function createSamplePdfDataUrl(title, metaLine) {
         const safeTitle = String(title || 'Sualxana Imtahan Materiali').replace(/[^\x20-\x7E]/g, '-').replace(/[()\\]/g, '');
@@ -1698,6 +1722,7 @@
 
         return samples.map((item) => ({
           ...item,
+          pdfUrl: '',
           pdfDataUrl: createSamplePdfDataUrl(
             item.title,
             `${item.sector.toUpperCase()} | ${item.grade} | ${item.year} | Variant ${item.variant}`
@@ -1719,7 +1744,8 @@
               'Mətnin abzasları arasında məntiqi keçidləri və açar sözləri qeyd edin.',
               'Məcazi mənalı ifadələri kontekstə görə dəqiqləşdirin.',
               'İsmi və feli birləşmələrin əsas tərəfini düzgün müəyyənləşdirin.'
-            ]
+            ],
+            imageUrls: []
           },
           {
             id: 'n-az-11-g1-riy-1',
@@ -1732,7 +1758,8 @@
             keypoints: [
               'Kökün verilən intervala düşməsini tam ədəd parametrinə (k ∈ Z) görə yoxlayın.',
               'Dərəcənin azaldılması və çevirmə düsturlarında işarəyə diqqət edin.'
-            ]
+            ],
+            imageUrls: []
           },
           {
             id: 'n-az-11-g2-aztar-1',
@@ -1745,7 +1772,8 @@
             keypoints: [
               'İslahatların tarixləri və əsas nəticələrini xronoloji cədvəldə qarşılaşdırın.',
               'Azərbaycan tarixi və Ümumi tarix mövzularını paralel xronologiyada nəzərdən keçirin.'
-            ]
+            ],
+            imageUrls: []
           },
           {
             id: 'n-ru-9-bur-rus-1',
@@ -1758,7 +1786,8 @@
             keypoints: [
               'Проверяйте позицию определяемого слова относительно причастного оборота.',
               'Отличайте вводные слова от омонимичных членов предложения.'
-            ]
+            ],
+            imageUrls: []
           },
           {
             id: 'n-ru-11-g1-fiz-1',
@@ -1771,13 +1800,14 @@
             keypoints: [
               'Записывайте закон сохранения импульса в проекциях на выбранные оси.',
               'Проверяйте применимость закона сохранения механической энергии при наличии трения.'
-            ]
+            ],
+            imageUrls: []
           }
         ];
       }
 
       /* ======================================================================
-         SAFE STORAGE & STATE MANAGEMENT
+         SAFE STORAGE, DATABASE & STATE MANAGEMENT
          ====================================================================== */
       function safeReadStorage(key, fallback) {
         try {
@@ -1847,25 +1877,71 @@
           ...n,
           grade: n.grade ? normalizeGrade(n.grade) : '9',
           groupId: n.groupId === 'AZ_DIL_D9' ? 'BURAXILIS' : n.groupId,
-          subjectId: n.subjectId === 'az_dovlet_dili_9' ? 'az_dili' : n.subjectId
+          subjectId: n.subjectId === 'az_dovlet_dili_9' ? 'az_dili' : n.subjectId,
+          imageUrls: Array.isArray(n.imageUrls) ? n.imageUrls : []
         };
       }
 
-      function loadStateFromStorage() {
-        const storedPapers = safeReadStorage(STORAGE_KEYS.PAPERS, null);
-        if (Array.isArray(storedPapers) && storedPapers.length > 0) {
-          state.papers = storedPapers.map(normalizePaperRecord);
-        } else {
-          state.papers = getDefaultPapers();
-          safeWriteStorage(STORAGE_KEYS.PAPERS, state.papers);
-        }
+      function mapDbPaper(row) {
+        const filename = row.storage_path
+          ? row.storage_path.split('/').pop()
+          : `${row.id}.pdf`;
 
-        const storedNotes = safeReadStorage(STORAGE_KEYS.NOTES, null);
-        if (Array.isArray(storedNotes) && storedNotes.length > 0) {
-          state.notes = storedNotes.map(normalizeNoteRecord);
-        } else {
+        return normalizePaperRecord({
+          id: row.id,
+          sector: row.sector,
+          grade: String(row.grade),
+          groupId: row.group_key,
+          subjectId: row.subject,
+          year: row.year,
+          variant: row.variant,
+          docType: row.doc_type,
+          title: row.title || '',
+          examDate: '',
+          pdfUrl: row.pdf_url || '',
+          pdfDataUrl: '',
+          pdfName: filename
+        });
+      }
+
+      function mapDbNote(row) {
+        return normalizeNoteRecord({
+          id: row.id,
+          sector: row.sector,
+          grade: String(row.grade),
+          groupId: row.group_key,
+          subjectId: row.subject,
+          title: row.title || '',
+          summary: row.summary || '',
+          keypoints: Array.isArray(row.keypoints) ? row.keypoints : [],
+          imageUrls: Array.isArray(row.image_urls) ? row.image_urls : []
+        });
+      }
+
+      async function loadStateFromDatabase() {
+        const headers = { apikey: SUPABASE_ANON_KEY };
+
+        try {
+          const [papersRes, notesRes] = await Promise.all([
+            fetch(`${SUPABASE_URL}/rest/v1/papers?select=*&order=year.desc`, { headers }),
+            fetch(`${SUPABASE_URL}/rest/v1/notes?select=*&order=created_at.desc`, { headers })
+          ]);
+
+          if (!papersRes.ok) throw new Error(`papers HTTP ${papersRes.status}`);
+          if (!notesRes.ok) throw new Error(`notes HTTP ${notesRes.status}`);
+
+          const [paperRows, noteRows] = await Promise.all([
+            papersRes.json(),
+            notesRes.json()
+          ]);
+
+          state.papers = Array.isArray(paperRows) ? paperRows.map(mapDbPaper) : [];
+          state.notes = Array.isArray(noteRows) ? noteRows.map(mapDbNote) : [];
+        } catch (err) {
+          console.error('Database load error:', err);
+          state.papers = getDefaultPapers();
           state.notes = getDefaultNotes();
-          safeWriteStorage(STORAGE_KEYS.NOTES, state.notes);
+          showToast('Məlumat bazasına qoşulmaq mümkün olmadı.');
         }
       }
 
@@ -2560,7 +2636,7 @@
                   ${filtered
                     .map((paper) => {
                       const docBadgeClass = paper.docType === 'KEYS' ? 'badge-keys' : 'badge-booklet';
-                      const hasPdf = Boolean(paper.pdfDataUrl);
+                      const hasPdf = Boolean(paper.pdfUrl || paper.pdfDataUrl);
                       return `
                         <article class="paper-card">
                           <div>
@@ -2694,6 +2770,19 @@
                         Array.isArray(note.keypoints) && note.keypoints.length > 0
                           ? `<ul class="note-keypoints">${note.keypoints.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ul>`
                           : '';
+                      const imagesHtml =
+                        Array.isArray(note.imageUrls) && note.imageUrls.length > 0
+                          ? `<div class="note-images">
+                              ${note.imageUrls
+                                .map(
+                                  (url) =>
+                                    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+                                      <img src="${escapeHtml(url)}" alt="${escapeHtml(note.title)}" class="note-img" loading="lazy" />
+                                    </a>`
+                                )
+                                .join('')}
+                            </div>`
+                          : '';
                       return `
                         <article class="note-card">
                           <div class="note-tags">
@@ -2704,6 +2793,7 @@
                           <h3 class="note-title">${escapeHtml(note.title)}</h3>
                           <p class="note-body">${escapeHtml(note.summary)}</p>
                           ${pointsHtml}
+                          ${imagesHtml}
                         </article>
                       `;
                     })
@@ -2971,7 +3061,7 @@
 
         backdrop.classList.add('open');
 
-        if (!paper.pdfDataUrl) {
+        if (!paper.pdfUrl && !paper.pdfDataUrl) {
           openTabBtn.disabled = true;
           downloadBtn.disabled = true;
           bodyEl.innerHTML = `
@@ -2980,8 +3070,8 @@
               <p>
                 ${
                   isRu
-                    ? 'К этой записи архива пока не прикреплен локальный PDF-документ.'
-                    : 'Bu arxiv qeydinə hələ lokal .pdf sənədi yüklənməyib.'
+                    ? 'К этой записи архива пока не прикреплен PDF-документ.'
+                    : 'Bu arxiv qeydinə hələ .pdf sənədi yüklənməyib.'
                 }
               </p>
             </div>
@@ -2992,6 +3082,12 @@
 
         openTabBtn.disabled = false;
         downloadBtn.disabled = false;
+
+        if (paper.pdfUrl) {
+          bodyEl.innerHTML = `<iframe src="${escapeHtml(paper.pdfUrl)}" class="pdf-frame" title="${escapeHtml(paper.title || 'PDF')}"></iframe>`;
+          return;
+        }
+
         bodyEl.innerHTML = renderBuiltInPreviewSheet(
           paper,
           isRu,
@@ -3024,16 +3120,22 @@
 
       function downloadPaperPdf(paperId) {
         const paper = state.papers.find((p) => p.id === paperId) || activeModalPaper;
-        if (!paper || !paper.pdfDataUrl) {
+        if (!paper || (!paper.pdfUrl && !paper.pdfDataUrl)) {
           showToast('PDF fayl tapılmadı / PDF-файл не найден.');
           return;
         }
         try {
-          const blob = dataUrlToBlob(paper.pdfDataUrl);
-          const url = blob ? URL.createObjectURL(blob) : paper.pdfDataUrl;
+          const blob = paper.pdfUrl ? null : dataUrlToBlob(paper.pdfDataUrl);
+          const url = paper.pdfUrl
+            ? paper.pdfUrl
+            : (blob ? URL.createObjectURL(blob) : paper.pdfDataUrl);
           const link = document.createElement('a');
           link.href = url;
           link.download = paper.pdfName || `${paper.id || 'sualxana-material'}.pdf`;
+          if (paper.pdfUrl) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+          }
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
@@ -3067,7 +3169,12 @@
         });
 
         document.getElementById('pdfOpenTabBtn').addEventListener('click', () => {
-          if (activeModalPaper && activeModalPaper.pdfDataUrl) {
+          if (!activeModalPaper) return;
+          if (activeModalPaper.pdfUrl) {
+            window.open(activeModalPaper.pdfUrl, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          if (activeModalPaper.pdfDataUrl) {
             const blob = dataUrlToBlob(activeModalPaper.pdfDataUrl);
             const targetUrl = blob ? URL.createObjectURL(blob) : activeModalPaper.pdfDataUrl;
             window.open(targetUrl, '_blank', 'noopener,noreferrer');
@@ -3090,10 +3197,10 @@
         });
       }
 
-      function init() {
+      async function init() {
         applyTheme(state.theme);
-        loadStateFromStorage();
         bindGlobalEvents();
+        await loadStateFromDatabase();
         renderBreadcrumb();
         renderCurrentView();
       }
