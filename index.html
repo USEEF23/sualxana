@@ -9,9 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & THEME VARIABLES (SQUARE EDITORIAL ARCHIVE)
-       ========================================================================== */
     :root {
       --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -94,10 +91,7 @@
       --shadow-lg: 8px 8px 0px #000000;
     }
 
-    /* ==========================================================================
-       2. RESET & BASE STYLES
-       ========================================================================== */
-    *, *::before, *::after {
+     *, *::before, *::after {
       box-sizing: border-box;
       border-radius: 0px;
     }
@@ -161,9 +155,7 @@
       outline-offset: 2px;
     }
 
-    /* ==========================================================================
-       3. HEADER & NAVIGATION
-       ========================================================================== */
+  
     .site-header {
       position: sticky;
       top: 0;
@@ -288,9 +280,7 @@
       border-color: var(--border-strong);
     }
 
-    /* ==========================================================================
-       4. MAIN LAYOUT & BREADCRUMB BAR
-       ========================================================================== */
+
     .main-shell {
       flex: 1;
       width: 100%;
@@ -381,9 +371,7 @@
       border-color: var(--border-strong);
     }
 
-    /* ==========================================================================
-       5. HERO & SECTION HEADINGS
-       ========================================================================== */
+
     .hero-block {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -467,9 +455,7 @@
       margin-top: 4px;
     }
 
-    /* ==========================================================================
-       6. SECTOR, MODE, GRADE, GROUP & SUBJECT CARDS
-       ========================================================================== */
+
     .sector-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -641,9 +627,6 @@
       color: var(--text-primary);
     }
 
-    /* ==========================================================================
-       7. FILTER BAR & EXAM PAPER CARDS
-       ========================================================================== */
     .filter-panel {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -852,9 +835,7 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    /* ==========================================================================
-       8. STUDY NOTES (QEYDLƏR / КОНСПЕКТЫ)
-       ========================================================================== */
+
     .notes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -923,9 +904,7 @@
       border-color: var(--border-strong);
     }
 
-    /* ==========================================================================
-       9. EMPTY STATE, TOAST & PDF MODAL VIEWER
-       ========================================================================== */
+
     .empty-state {
       background-color: var(--bg-surface);
       border: 1px dashed var(--border-strong);
@@ -939,6 +918,38 @@
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 6px;
+    }
+
+    .loading-screen {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      padding: 40px 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .loading-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface-subtle);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .loading-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .loading-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
     .toast-banner {
@@ -1121,9 +1132,7 @@
       margin-bottom: 16px;
     }
 
-    /* ==========================================================================
-       10. RESPONSIVE RULES
-       ========================================================================== */
+
     @media (max-width: 960px) {
       .filter-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1228,15 +1237,11 @@
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
   <script>
-    /* ========================================================================
-       SUALXANA MODULAR VANILLA JAVASCRIPT ARCHITECTURE
-       ======================================================================== */
+
     (function () {
       'use strict';
 
-      /* ======================================================================
-         DATABASE CONFIG (Supabase — Read-Only Publishable Key)
-         ====================================================================== */
+
       const SUPABASE_URL = 'https://nesteigvpfzbmotlhycj.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_2foFIurqWkQUq17hGx5qeA_d5lxTNEc';
 
@@ -1348,9 +1353,7 @@
         kimya: { id: 'kimya', az: 'Kimya', ru: 'Химия' }
       };
 
-      /* ======================================================================
-         SECTOR LANGUAGE & CURRICULUM HELPERS
-         ====================================================================== */
+
       function isRuSector(sector) {
         return sector === 'ru';
       }
@@ -1471,9 +1474,7 @@
         return mode === 'notes' ? 'Qeydlər' : 'Suallar';
       }
 
-      /* ======================================================================
-         SEED DATA: EXAM PAPERS (FALLBACK) & STARTER NOTES
-         ====================================================================== */
+
       function createSamplePdfDataUrl(title, metaLine) {
         const safeTitle = String(title || 'Sualxana Imtahan Materiali').replace(/[^\x20-\x7E]/g, '-').replace(/[()\\]/g, '');
         const safeMeta = String(metaLine || 'Sualxana Archive').replace(/[^\x20-\x7E]/g, '-').replace(/[()\\]/g, '');
@@ -1798,9 +1799,7 @@
         ];
       }
 
-      /* ======================================================================
-         SAFE STORAGE, DATABASE & STATE MANAGEMENT
-         ====================================================================== */
+
       function safeReadStorage(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
@@ -1837,6 +1836,7 @@
 
       const state = {
         theme: getInitialTheme(),
+        isLoading: true,
         route: 'home',
         sector: null,
         mode: null,
@@ -1934,12 +1934,12 @@
           state.papers = getDefaultPapers();
           state.notes = getDefaultNotes();
           showToast('Məlumat bazasına qoşulmaq mümkün olmadı.');
+        } finally {
+          state.isLoading = false;
         }
       }
 
-      /* ======================================================================
-         THEME & TOAST HELPERS
-         ====================================================================== */
+
       function applyTheme(theme) {
         state.theme = theme === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', state.theme);
@@ -1977,9 +1977,7 @@
           .replace(/'/g, '&#39;');
       }
 
-      /* ======================================================================
-         NAVIGATION & BREADCRUMB CONTROLLER
-         ====================================================================== */
+
       function navigateTo(route, params = {}) {
         state.route = route;
         if (params.sector !== undefined) state.sector = params.sector;
@@ -2088,11 +2086,23 @@
         }
       }
 
-      /* ======================================================================
-         VIEW RENDERERS
-         ====================================================================== */
+
+      function renderLoadingScreen(container, isRu) {
+        container.innerHTML = `
+          <div class="loading-screen">
+            <div class="loading-tag">SUALXANA // LOADING</div>
+            <div class="loading-title">${isRu ? 'Загрузка архива...' : 'Arxiv yüklənir...'}</div>
+            <div class="loading-sub">${isRu ? 'Подключение к базе материалов' : 'Materiallar bazası yoxlanılır'}</div>
+          </div>
+        `;
+      }
+
       function renderCurrentView() {
         const container = document.getElementById('viewContainer');
+        if (state.isLoading) {
+          renderLoadingScreen(container, isRuSector(state.sector));
+          return;
+        }
         switch (state.route) {
           case 'home':
             renderHomeView(container);
@@ -2120,7 +2130,7 @@
         }
       }
 
-      /* --- 1. HOME VIEW --- */
+
       function renderHomeView(container) {
         const azCount = state.papers.filter((p) => p.sector === 'az').length;
         const ruCount = state.papers.filter((p) => p.sector === 'ru').length;
@@ -2200,7 +2210,7 @@
         });
       }
 
-      /* --- 2. MODE SELECTION VIEW --- */
+
       function renderModeView(container) {
         const isRu = isRuSector(state.sector);
         const sectorObj = SECTORS[state.sector] || SECTORS.az;
@@ -2278,7 +2288,7 @@
         });
       }
 
-      /* --- 3. GRADE SELECTION VIEW --- */
+
       function renderGradesView(container) {
         const isRu = isRuSector(state.sector);
         const sectorObj = SECTORS[state.sector] || SECTORS.az;
@@ -2341,7 +2351,7 @@
         });
       }
 
-      /* --- 4. GROUP / EXAM TYPE VIEW --- */
+
       function renderGroupsView(container) {
         const isRu = isRuSector(state.sector);
         const groups = getGroupsForSectorAndGrade(state.sector, state.grade);
@@ -2409,7 +2419,7 @@
         });
       }
 
-      /* --- 5. SUBJECTS VIEW --- */
+
       function renderSubjectsView(container) {
         const isRu = isRuSector(state.sector);
         const grp = GROUPS[state.groupId];
@@ -2497,7 +2507,7 @@
         });
       }
 
-      /* --- 6. ARCHIVE VIEW WITH FILTERS & PDF MODAL --- */
+
       function renderArchiveView(container) {
         const isRu = isRuSector(state.sector);
         const subj = getSubjectById(state.subjectId);
@@ -2716,7 +2726,7 @@
         });
       }
 
-      /* --- 7. NOTES VIEW --- */
+
       function renderNotesView(container) {
         const isRu = isRuSector(state.sector);
         const grp = GROUPS[state.groupId];
@@ -2841,9 +2851,7 @@
         `;
       }
 
-      /* ======================================================================
-         PDF MODAL VIEWER & DOWNLOAD HELPERS
-         ====================================================================== */
+
       let activeModalPaper = null;
       let activeModalBlobUrl = null;
       let modalRenderToken = 0;
@@ -3076,7 +3084,27 @@
         downloadBtn.disabled = false;
 
         if (paper.pdfUrl) {
-          bodyEl.innerHTML = `<iframe src="${escapeHtml(paper.pdfUrl)}" class="pdf-frame" title="${escapeHtml(paper.title || 'PDF')}"></iframe>`;
+          bodyEl.innerHTML = `
+            <div class="loading-screen" style="margin:20px;">
+              <div class="loading-tag">PDF // LOADING</div>
+              <div class="loading-title">${isRu ? 'Загрузка PDF-документа...' : 'PDF sənəd yüklənir...'}</div>
+              <div class="loading-sub">${escapeHtml(paper.pdfName || 'document.pdf')}</div>
+            </div>
+          `;
+          const iframe = document.createElement('iframe');
+          iframe.src = paper.pdfUrl;
+          iframe.className = 'pdf-frame';
+          iframe.title = paper.title || 'PDF';
+          iframe.onload = () => {
+            if (renderToken !== modalRenderToken) return;
+            bodyEl.innerHTML = '';
+            bodyEl.appendChild(iframe);
+          };
+          iframe.onerror = () => {
+            if (renderToken !== modalRenderToken) return;
+            bodyEl.innerHTML = '';
+            bodyEl.appendChild(iframe);
+          };
           return;
         }
 
@@ -3140,9 +3168,7 @@
         }
       }
 
-      /* ======================================================================
-         GLOBAL EVENT LISTENERS & INITIALIZATION
-         ====================================================================== */
+
       function bindGlobalEvents() {
         document.getElementById('brandHomeBtn').addEventListener('click', () => {
           navigateTo('home', { sector: null, mode: null, grade: null, groupId: null, subjectId: null });
@@ -3192,6 +3218,8 @@
       async function init() {
         applyTheme(state.theme);
         bindGlobalEvents();
+        renderBreadcrumb();
+        renderCurrentView();
         await loadStateFromDatabase();
         renderBreadcrumb();
         renderCurrentView();
