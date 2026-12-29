@@ -91,7 +91,7 @@
       --shadow-lg: 8px 8px 0px #000000;
     }
 
-     *, *::before, *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       border-radius: 0px;
     }
@@ -155,7 +155,6 @@
       outline-offset: 2px;
     }
 
-  
     .site-header {
       position: sticky;
       top: 0;
@@ -280,7 +279,6 @@
       border-color: var(--border-strong);
     }
 
-
     .main-shell {
       flex: 1;
       width: 100%;
@@ -371,7 +369,6 @@
       border-color: var(--border-strong);
     }
 
-
     .hero-block {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -455,7 +452,6 @@
       margin-top: 4px;
     }
 
-
     .sector-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -503,7 +499,8 @@
 
     .sector-card.ru .sector-badge {
       background-color: var(--bg-surface-subtle);
-      color: var(--text-primary);    }
+      color: var(--text-primary);
+    }
 
     .sector-title {
       font-size: 21px;
@@ -594,7 +591,6 @@
       background-color: var(--bg-surface-subtle);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
-
     }
 
     .choice-tag.highlight {
@@ -636,7 +632,7 @@
 
     .filter-grid {
       display: grid;
-      grid-template-columns: 2fr repeat(3, minmax(0, 1fr)) auto;
+      grid-template-columns: 2fr repeat(2, minmax(0, 1fr)) auto;
       gap: 12px;
       align-items: end;
     }
@@ -835,7 +831,6 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-
     .notes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -903,7 +898,6 @@
     .note-img:hover {
       border-color: var(--border-strong);
     }
-
 
     .empty-state {
       background-color: var(--bg-surface);
@@ -1132,7 +1126,6 @@
       margin-bottom: 16px;
     }
 
-
     @media (max-width: 960px) {
       .filter-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1237,10 +1230,8 @@
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
   <script>
-
     (function () {
       'use strict';
-
 
       const SUPABASE_URL = 'https://nesteigvpfzbmotlhycj.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_2foFIurqWkQUq17hGx5qeA_d5lxTNEc';
@@ -1352,7 +1343,6 @@
         biologiya: { id: 'biologiya', az: 'Biologiya', ru: 'Биология' },
         kimya: { id: 'kimya', az: 'Kimya', ru: 'Химия' }
       };
-
 
       function isRuSector(sector) {
         return sector === 'ru';
@@ -1474,7 +1464,6 @@
         return mode === 'notes' ? 'Qeydlər' : 'Suallar';
       }
 
-
       function createSamplePdfDataUrl(title, metaLine) {
         const safeTitle = String(title || 'Sualxana Imtahan Materiali').replace(/[^\x20-\x7E]/g, '-').replace(/[()\\]/g, '');
         const safeMeta = String(metaLine || 'Sualxana Archive').replace(/[^\x20-\x7E]/g, '-').replace(/[()\\]/g, '');
@@ -1504,17 +1493,16 @@
       function getDefaultPapers() {
         const samples = [
           {
-            id: 'p-az-9-bur-azdil-2025-a',
+            id: 'p-az-9-bur-azdil-2025',
             sector: 'az',
             grade: '9',
             groupId: 'BURAXILIS',
             subjectId: 'az_dili',
             year: 2025,
-            variant: 'A',
             docType: 'BOOKLET',
             title: '9-cu sinif Buraxılış — Azərbaycan dili Sual Kitabçası',
             examDate: '2025-03-09',
-            pdfName: 'az_9_buraxilis_azdil_2025_A.pdf'
+            pdfName: 'az_9_buraxilis_azdil_2025.pdf'
           },
           {
             id: 'p-az-9-bur-azdil-2025-keys',
@@ -1523,193 +1511,178 @@
             groupId: 'BURAXILIS',
             subjectId: 'az_dili',
             year: 2025,
-            variant: 'A',
             docType: 'KEYS',
             title: '9-cu sinif Buraxılış — Azərbaycan dili Cavab Açarları',
             examDate: '2025-03-09',
             pdfName: 'az_9_buraxilis_azdil_2025_keys.pdf'
           },
           {
-            id: 'p-az-9-bur-riy-2024-b',
+            id: 'p-az-9-bur-riy-2024',
             sector: 'az',
             grade: '9',
             groupId: 'BURAXILIS',
             subjectId: 'riyaziyyat',
             year: 2024,
-            variant: 'B',
             docType: 'BOOKLET',
             title: '9-cu sinif Buraxılış — Riyaziyyat Sual Kitabçası',
             examDate: '2024-04-14',
-            pdfName: 'az_9_buraxilis_riy_2024_B.pdf'
+            pdfName: 'az_9_buraxilis_riy_2024.pdf'
           },
           {
-            id: 'p-az-11-bur-ing-2025-a',
+            id: 'p-az-11-bur-ing-2025',
             sector: 'az',
             grade: '11',
             groupId: 'BURAXILIS',
             subjectId: 'ingilis_dili',
             year: 2025,
-            variant: 'A',
             docType: 'BOOKLET',
             title: '11-ci sinif Buraxılış — İngilis dili Sual Kitabçası',
             examDate: '2025-03-16',
-            pdfName: 'az_11_buraxilis_ing_2025_A.pdf'
+            pdfName: 'az_11_buraxilis_ing_2025.pdf'
           },
           {
-            id: 'p-az-11-g1-riy-2025-a',
+            id: 'p-az-11-g1-riy-2025',
             sector: 'az',
             grade: '11',
             groupId: 'GROUP_1',
             subjectId: 'riyaziyyat',
             year: 2025,
-            variant: 'A',
             docType: 'BOOKLET',
             title: '11-ci sinif I qrup — Riyaziyyat Sual Kitabçası',
             examDate: '2025-05-25',
-            pdfName: 'az_11_g1_riy_2025_A.pdf'
+            pdfName: 'az_11_g1_riy_2025.pdf'
           },
           {
-            id: 'p-az-11-g1-inf-2024-c',
+            id: 'p-az-11-g1-inf-2024',
             sector: 'az',
             grade: '11',
             groupId: 'GROUP_1',
             subjectId: 'informatika_ri',
             year: 2024,
-            variant: 'C',
             docType: 'BOOKLET',
             title: '11-ci sinif I qrup — İnformatika (Rİ) Sual Kitabçası',
             examDate: '2024-05-26',
-            pdfName: 'az_11_g1_inf_2024_C.pdf'
+            pdfName: 'az_11_g1_inf_2024.pdf'
           },
           {
-            id: 'p-az-11-g2-aztar-2025-b',
+            id: 'p-az-11-g2-aztar-2025',
             sector: 'az',
             grade: '11',
             groupId: 'GROUP_2',
             subjectId: 'az_tarixi',
             year: 2025,
-            variant: 'B',
             docType: 'BOOKLET',
             title: '11-ci sinif II qrup — Azərbaycan tarixi Sual Kitabçası',
             examDate: '2025-06-01',
-            pdfName: 'az_11_g2_aztar_2025_B.pdf'
+            pdfName: 'az_11_g2_aztar_2025.pdf'
           },
           {
-            id: 'p-az-11-g2-umtar-2025-b',
+            id: 'p-az-11-g2-umtar-2025',
             sector: 'az',
             grade: '11',
             groupId: 'GROUP_2',
             subjectId: 'umumi_tarix',
             year: 2025,
-            variant: 'B',
             docType: 'BOOKLET',
             title: '11-ci sinif II qrup — Ümumi tarix Sual Kitabçası',
             examDate: '2025-06-01',
-            pdfName: 'az_11_g2_umtar_2025_B.pdf'
+            pdfName: 'az_11_g2_umtar_2025.pdf'
           },
           {
-            id: 'p-az-11-g3-edeb-2024-d',
+            id: 'p-az-11-g3-edeb-2024',
             sector: 'az',
             grade: '11',
             groupId: 'GROUP_3',
             subjectId: 'edebiyyat_dt',
             year: 2024,
-            variant: 'D',
             docType: 'BOOKLET',
             title: '11-ci sinif III qrup — Ədəbiyyat (DT) Sual Kitabçası',
             examDate: '2024-06-02',
-            pdfName: 'az_11_g3_edeb_2024_D.pdf'
+            pdfName: 'az_11_g3_edeb_2024.pdf'
           },
           {
-            id: 'p-az-11-g4-bio-2025-a',
+            id: 'p-az-11-g4-bio-2025',
             sector: 'az',
             grade: '11',
             groupId: 'GROUP_4',
             subjectId: 'biologiya',
             year: 2025,
-            variant: 'A',
             docType: 'BOOKLET',
             title: '11-ci sinif IV qrup — Biologiya Sual Kitabçası',
             examDate: '2025-06-08',
-            pdfName: 'az_11_g4_bio_2025_A.pdf'
+            pdfName: 'az_11_g4_bio_2025.pdf'
           },
           {
-            id: 'p-ru-9-bur-rus-2025-a',
+            id: 'p-ru-9-bur-rus-2025',
             sector: 'ru',
             grade: '9',
             groupId: 'BURAXILIS',
             subjectId: 'rus_dili',
             year: 2025,
-            variant: 'A',
             docType: 'BOOKLET',
             title: '9 класс Выпускной — Русский язык Буклет вопросов',
             examDate: '2025-03-10',
-            pdfName: 'ru_9_vyp_rus_2025_A.pdf'
+            pdfName: 'ru_9_vyp_rus_2025.pdf'
           },
           {
-            id: 'p-ru-9-bur-azdil-2025-a',
+            id: 'p-ru-9-bur-azdil-2025',
             sector: 'ru',
             grade: '9',
             groupId: 'BURAXILIS',
             subjectId: 'az_dili',
             year: 2025,
-            variant: 'A',
             docType: 'BOOKLET',
             title: '9 класс Выпускной — Азербайджанский язык Буклет вопросов',
             examDate: '2025-03-22',
-            pdfName: 'ru_9_vyp_azdil_2025_A.pdf'
+            pdfName: 'ru_9_vyp_azdil_2025.pdf'
           },
           {
-            id: 'p-ru-11-bur-azdil-2025-b',
+            id: 'p-ru-11-bur-azdil-2025',
             sector: 'ru',
             grade: '11',
             groupId: 'BURAXILIS',
             subjectId: 'az_dili',
             year: 2025,
-            variant: 'B',
             docType: 'BOOKLET',
             title: '11 класс Выпускной — Азербайджанский язык Буклет',
             examDate: '2025-03-17',
-            pdfName: 'ru_11_vyp_azdil_2025_B.pdf'
+            pdfName: 'ru_11_vyp_azdil_2025.pdf'
           },
           {
-            id: 'p-ru-11-g1-fiz-2025-a',
+            id: 'p-ru-11-g1-fiz-2025',
             sector: 'ru',
             grade: '11',
             groupId: 'GROUP_1',
             subjectId: 'fizika',
             year: 2025,
-            variant: 'A',
             docType: 'BOOKLET',
             title: '11 класс I группа — Физика Буклет вопросов',
             examDate: '2025-05-25',
-            pdfName: 'ru_11_g1_fiz_2025_A.pdf'
+            pdfName: 'ru_11_g1_fiz_2025.pdf'
           },
           {
-            id: 'p-ru-11-g2-aztar-2024-a',
+            id: 'p-ru-11-g2-aztar-2024',
             sector: 'ru',
             grade: '11',
             groupId: 'GROUP_2',
             subjectId: 'az_tarixi',
             year: 2024,
-            variant: 'A',
             docType: 'KEYS',
             title: '11 класс II группа — История Азербайджана Ключ ответов',
             examDate: '2024-06-01',
             pdfName: 'ru_11_g2_aztar_2024_keys.pdf'
           },
           {
-            id: 'p-ru-11-g2-umtar-2024-a',
+            id: 'p-ru-11-g2-umtar-2024',
             sector: 'ru',
             grade: '11',
             groupId: 'GROUP_2',
             subjectId: 'umumi_tarix',
             year: 2024,
-            variant: 'A',
             docType: 'BOOKLET',
             title: '11 класс II группа — Всеобщая история Буклет вопросов',
             examDate: '2024-06-01',
-            pdfName: 'ru_11_g2_umtar_2024_A.pdf'
+            pdfName: 'ru_11_g2_umtar_2024.pdf'
           }
         ];
 
@@ -1718,7 +1691,7 @@
           pdfUrl: '',
           pdfDataUrl: createSamplePdfDataUrl(
             item.title,
-            `${item.sector.toUpperCase()} | ${item.grade} | ${item.year} | Variant ${item.variant}`
+            `${item.sector.toUpperCase()} | ${item.grade} | ${item.year}`
           )
         }));
       }
@@ -1799,7 +1772,6 @@
         ];
       }
 
-
       function safeReadStorage(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
@@ -1847,7 +1819,6 @@
         archiveFilters: {
           query: '',
           year: 'ALL',
-          variant: 'ALL',
           docType: 'ALL'
         },
 
@@ -1886,7 +1857,6 @@
           groupId: row.group_key,
           subjectId: row.subject,
           year: row.year,
-          variant: row.variant,
           docType: row.doc_type,
           title: row.title || '',
           examDate: '',
@@ -1939,7 +1909,6 @@
         }
       }
 
-
       function applyTheme(theme) {
         state.theme = theme === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', state.theme);
@@ -1977,7 +1946,6 @@
           .replace(/'/g, '&#39;');
       }
 
-
       function navigateTo(route, params = {}) {
         state.route = route;
         if (params.sector !== undefined) state.sector = params.sector;
@@ -1987,7 +1955,7 @@
         if (params.subjectId !== undefined) state.subjectId = params.subjectId;
 
         if (route === 'archive') {
-          state.archiveFilters = { query: '', year: 'ALL', variant: 'ALL', docType: 'ALL' };
+          state.archiveFilters = { query: '', year: 'ALL', docType: 'ALL' };
         }
 
         renderBreadcrumb();
@@ -2086,7 +2054,6 @@
         }
       }
 
-
       function renderLoadingScreen(container, isRu) {
         container.innerHTML = `
           <div class="loading-screen">
@@ -2129,7 +2096,6 @@
             renderHomeView(container);
         }
       }
-
 
       function renderHomeView(container) {
         const azCount = state.papers.filter((p) => p.sector === 'az').length;
@@ -2210,7 +2176,6 @@
         });
       }
 
-
       function renderModeView(container) {
         const isRu = isRuSector(state.sector);
         const sectorObj = SECTORS[state.sector] || SECTORS.az;
@@ -2245,8 +2210,8 @@
                 <p class="choice-desc" style="margin-top:8px;">
                   ${
                     isRu
-                      ? 'Буклеты вопросов и ключи ответов с фильтрацией по году, варианту, типу документа и ключевому слову.'
-                      : 'Sual kitabçaları və cavab açarları arxivi: il, variant, sənəd növü və açar söz üzrə filtrasiya.'
+                      ? 'Буклеты вопросов и ключи ответов с фильтрацией по году, типу документа и ключевому слову.'
+                      : 'Sual kitabçaları və cavab açarları arxivi: il, sənəd növü və açar söz üzrə filtrasiya.'
                   }
                 </p>
               </div>
@@ -2287,7 +2252,6 @@
           navigateTo('grades', { mode: 'notes', grade: null, groupId: null, subjectId: null });
         });
       }
-
 
       function renderGradesView(container) {
         const isRu = isRuSector(state.sector);
@@ -2350,7 +2314,6 @@
           });
         });
       }
-
 
       function renderGroupsView(container) {
         const isRu = isRuSector(state.sector);
@@ -2418,7 +2381,6 @@
           });
         });
       }
-
 
       function renderSubjectsView(container) {
         const isRu = isRuSector(state.sector);
@@ -2507,7 +2469,6 @@
         });
       }
 
-
       function renderArchiveView(container) {
         const isRu = isRuSector(state.sector);
         const subj = getSubjectById(state.subjectId);
@@ -2525,13 +2486,9 @@
         );
 
         const years = Array.from(new Set(basePapers.map((p) => String(p.year)))).sort((a, b) => Number(b) - Number(a));
-        const variants = ['A', 'B', 'C', 'D'];
 
         const filtered = basePapers.filter((p) => {
           if (state.archiveFilters.year !== 'ALL' && String(p.year) !== String(state.archiveFilters.year)) {
-            return false;
-          }
-          if (state.archiveFilters.variant !== 'ALL' && String(p.variant) !== String(state.archiveFilters.variant)) {
             return false;
           }
           if (state.archiveFilters.docType !== 'ALL' && p.docType !== state.archiveFilters.docType) {
@@ -2543,7 +2500,6 @@
               p.title || '',
               String(p.year || ''),
               p.examDate || '',
-              p.variant || '',
               p.pdfName || ''
             ]
               .join(' ')
@@ -2575,13 +2531,13 @@
             <div class="filter-grid">
               <div class="field-group field-search">
                 <label class="field-label" for="archiveSearchInput">
-                  ${isRu ? 'Поиск (название, год, дата, вариант)' : 'Açar söz (başlıq, il, tarix, variant)'}
+                  ${isRu ? 'Поиск (название, год, дата)' : 'Açar söz (başlıq, il, tarix)'}
                 </label>
                 <input
                   type="search"
                   id="archiveSearchInput"
                   class="input-control"
-                  placeholder="${isRu ? 'Например: 2025, A, 03-09, буклет...' : 'Məsələn: 2025, A, 03-09, kitabça...'}"
+                  placeholder="${isRu ? 'Например: 2025, 03-09, буклет...' : 'Məsələn: 2025, 03-09, kitabça...'}"
                   value="${escapeHtml(state.archiveFilters.query)}"
                 />
               </div>
@@ -2591,14 +2547,6 @@
                 <select id="archiveYearSelect" class="select-control">
                   <option value="ALL" ${state.archiveFilters.year === 'ALL' ? 'selected' : ''}>${isRu ? 'Все' : 'Hamısı'}</option>
                   ${years.map((yr) => `<option value="${escapeHtml(yr)}" ${String(state.archiveFilters.year) === yr ? 'selected' : ''}>${escapeHtml(yr)}</option>`).join('')}
-                </select>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="archiveVariantSelect">${isRu ? 'Вариант' : 'Variant'}</label>
-                <select id="archiveVariantSelect" class="select-control">
-                  <option value="ALL" ${state.archiveFilters.variant === 'ALL' ? 'selected' : ''}>${isRu ? 'Все' : 'Hamısı'}</option>
-                  ${variants.map((v) => `<option value="${v}" ${state.archiveFilters.variant === v ? 'selected' : ''}>${v}</option>`).join('')}
                 </select>
               </div>
 
@@ -2644,7 +2592,6 @@
                           <div>
                             <div class="paper-badges">
                               <span class="badge badge-year">${escapeHtml(paper.year)}</span>
-                              <span class="badge badge-variant">${isRu ? 'Вариант' : 'Variant'} ${escapeHtml(paper.variant || 'A')}</span>
                               <span class="badge ${docBadgeClass}">${escapeHtml(formatDocType(paper.docType, state.sector))}</span>
                               ${
                                 hasPdf
@@ -2698,18 +2645,13 @@
           renderArchiveView(container);
         });
 
-        document.getElementById('archiveVariantSelect').addEventListener('change', (e) => {
-          state.archiveFilters.variant = e.target.value;
-          renderArchiveView(container);
-        });
-
         document.getElementById('archiveDocTypeSelect').addEventListener('change', (e) => {
           state.archiveFilters.docType = e.target.value;
           renderArchiveView(container);
         });
 
         document.getElementById('resetArchiveFiltersBtn').addEventListener('click', () => {
-          state.archiveFilters = { query: '', year: 'ALL', variant: 'ALL', docType: 'ALL' };
+          state.archiveFilters = { query: '', year: 'ALL', docType: 'ALL' };
           renderArchiveView(container);
         });
 
@@ -2725,7 +2667,6 @@
           btn.addEventListener('click', () => downloadPaperPdf(btn.getAttribute('data-download-pdf')));
         });
       }
-
 
       function renderNotesView(container) {
         const isRu = isRuSector(state.sector);
@@ -2851,7 +2792,6 @@
         `;
       }
 
-
       let activeModalPaper = null;
       let activeModalBlobUrl = null;
       let modalRenderToken = 0;
@@ -2944,7 +2884,6 @@
               <div><strong>${isRu ? 'Группа:' : 'Qrup:'}</strong> ${escapeHtml(groupLabel)}</div>
               <div><strong>${isRu ? 'Предмет:' : 'Fənn:'}</strong> ${escapeHtml(subjectLabel)}</div>
               <div><strong>${isRu ? 'Год:' : 'İl:'}</strong> ${escapeHtml(paper.year)}</div>
-              <div><strong>${isRu ? 'Вариант:' : 'Variant:'}</strong> ${escapeHtml(paper.variant || 'A')}</div>
               <div><strong>${isRu ? 'Тип:' : 'Növ:'}</strong> ${escapeHtml(docLabel)}</div>
               <div><strong>${isRu ? 'Файл:' : 'Fayl:'}</strong> ${escapeHtml(paper.pdfName || (isRu ? 'Не прикреплен' : 'Əlavə edilməyib'))}</div>
             </div>
@@ -3057,7 +2996,7 @@
         closeBtn.setAttribute('aria-label', isRu ? 'Закрыть' : 'Bağla');
 
         titleEl.textContent = paper.title || formatSubjectLabel(subj, paper.sector);
-        subEl.textContent = `${gradeLabel} · ${paper.year} · ${isRu ? 'Вариант' : 'Variant'} ${paper.variant || 'A'} · ${formatDocType(paper.docType, paper.sector)}`;
+        subEl.textContent = `${gradeLabel} · ${paper.year} · ${formatDocType(paper.docType, paper.sector)}`;
 
         backdrop.classList.add('open');
 
@@ -3167,7 +3106,6 @@
           showToast('Faylı yükləmək mümkün olmadı / Не удалось скачать файл.');
         }
       }
-
 
       function bindGlobalEvents() {
         document.getElementById('brandHomeBtn').addEventListener('click', () => {
