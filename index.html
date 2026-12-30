@@ -844,6 +844,47 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
+      height: 340px; /* Fixed height for squares */
+      position: relative;
+    }
+
+    .note-card.expanded {
+      height: auto;
+      min-height: 340px;
+    }
+
+    .note-content-wrapper {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+    }
+
+    .note-card.expanded .note-content-wrapper {
+      overflow: visible;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    .note-read-more-btn {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+      color: var(--accent-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      transition: color var(--transition-fast);
+      display: inline-block;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .note-read-more-btn:hover {
+      color: var(--accent-primary);
     }
 
     .note-card.fallback {
@@ -1035,15 +1076,20 @@
 
     .modal-body {
       flex: 1;
+      min-height: 0;
       position: relative;
       background-color: var(--bg-canvas);
       display: flex;
       flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
     .pdf-frame {
       width: 100%;
       height: 100%;
+      min-height: 650px;
+      flex: 0 0 auto;
       border: none;
       background-color: #ffffff;
     }
@@ -1171,7 +1217,75 @@
         justify-content: flex-end;
       }
     }
-  </style>
+  
+    /* ADDED FOR NOTE SQUARES AND MODAL */
+    .note-card {
+      height: 330px; /* strict fixed size for squares */
+      position: relative;
+    }
+    .note-content-clip {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      /* Soft fade out at the bottom so text doesn't sharply cut */
+      mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+    }
+    .note-read-btn {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-subtle);
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      transition: color var(--transition-fast);
+      background: transparent;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      cursor: pointer;
+    }
+    .note-read-btn:hover {
+      color: var(--accent-primary);
+    }
+
+    /* Custom Scrollbar Styles for menus and modals */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-surface-subtle);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--border-strong);
+    }
+    [data-theme="dark"] ::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+    }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+    }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+      background: var(--border-strong);
+    }
+    
+    /* Ensure the modal dialog handles overflow correctly */
+    .modal-dialog {
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+    }
+</style>
 </head>
 <body>
   <!-- ========================================================================
@@ -1223,6 +1337,25 @@
         </div>
       </div>
       <div class="modal-body" id="pdfModalBody"></div>
+    </div>
+  </div>
+
+  
+  <!-- ========================================================================
+       NOTE VIEWER MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="noteModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal-dialog" style="max-width: 680px; height: auto; max-height: 85vh;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-title" id="noteModalTitle">Note</div>
+          <div class="modal-subtitle" id="noteModalSubtitle"></div>
+        </div>
+        <div class="modal-toolbar">
+          <button type="button" class="btn btn-ghost btn-sm" id="noteCloseBtn"></button>
+        </div>
+      </div>
+      <div class="modal-body" id="noteModalBody" style="padding: 24px; overflow-y: auto; flex: 1; min-height: 0;"></div>
     </div>
   </div>
 
@@ -1852,12 +1985,7 @@
 
         return normalizePaperRecord({
           id: row.id,
-          sector: row.sector,
-          grade: String(row.grade),
-          groupId: row.group_key,
-          subjectId: row.subject,
-          year: row.year,
-          docType: row.doc_type,
+          sector: row.sector || null,
           title: row.title || '',
           examDate: '',
           pdfUrl: row.pdf_url || '',
@@ -1885,8 +2013,8 @@
 
         try {
           const [papersRes, notesRes] = await Promise.all([
-            fetch(`${SUPABASE_URL}/rest/v1/papers?select=*&order=year.desc`, { headers }),
-            fetch(`${SUPABASE_URL}/rest/v1/notes?select=*&order=created_at.desc`, { headers })
+            fetch(`${SUPABASE_URL}/rest/v1/papers?select=*&order=created_at.desc`, { headers }),
+            fetch(`${SUPABASE_URL}/rest/v1/notes?select=*&order=created_at.asc`, { headers })
           ]);
 
           if (!papersRes.ok) throw new Error(`papers HTTP ${papersRes.status}`);
@@ -2245,7 +2373,7 @@
         `;
 
         document.getElementById('chooseModeQuestionsBtn').addEventListener('click', () => {
-          navigateTo('grades', { mode: 'questions', grade: null, groupId: null, subjectId: null });
+          navigateTo('archive', { mode: 'questions', grade: null, groupId: null, subjectId: null });
         });
 
         document.getElementById('chooseModeNotesBtn').addEventListener('click', () => {
@@ -2281,7 +2409,7 @@
                 const itemCount =
                   state.mode === 'notes'
                     ? state.notes.filter((n) => n.sector === state.sector && (!n.grade || n.grade === gKey)).length
-                    : state.papers.filter((p) => p.sector === state.sector && p.grade === gKey).length;
+                    : state.papers.filter((p) => p.sector === state.sector).length;
                 const unitText =
                   state.mode === 'notes'
                     ? isRu ? 'конспектов' : 'qeyd'
@@ -2347,9 +2475,7 @@
                   state.mode === 'notes'
                     ? isRu ? `${subjCount} предметов` : `${subjCount} fənn`
                     : (() => {
-                        const docCount = state.papers.filter(
-                          (p) => p.sector === state.sector && p.grade === state.grade && p.groupId === grp.id
-                        ).length;
+                        const docCount = state.papers.length;
                         return isRu ? `${subjCount} предметов · ${docCount} файлов` : `${subjCount} fənn · ${docCount} sənəd`;
                       })();
 
@@ -2415,13 +2541,7 @@
           <div class="card-grid-3">
             ${subjects
               .map((subj) => {
-                const paperCount = state.papers.filter(
-                  (p) =>
-                    p.sector === state.sector &&
-                    p.grade === state.grade &&
-                    p.groupId === state.groupId &&
-                    p.subjectId === subj.id
-                ).length;
+                const paperCount = state.papers.filter((p) => p.sector === state.sector).length;
                 const notesCount = state.notes.filter(
                   (n) =>
                     n.sector === state.sector &&
@@ -2471,162 +2591,73 @@
 
       function renderArchiveView(container) {
         const isRu = isRuSector(state.sector);
-        const subj = getSubjectById(state.subjectId);
-        const grp = GROUPS[state.groupId];
-        const gradeLabel = getGradeLabel(state.grade, state.sector);
-        const groupLabel = getGroupLabel(grp, state.sector);
-        const subjectLabel = formatSubjectLabel(subj, state.sector);
-
-        const basePapers = state.papers.filter(
-          (p) =>
-            p.sector === state.sector &&
-            p.grade === state.grade &&
-            p.groupId === state.groupId &&
-            p.subjectId === state.subjectId
-        );
-
-        const years = Array.from(new Set(basePapers.map((p) => String(p.year)))).sort((a, b) => Number(b) - Number(a));
+        const subjectLabel = isRu ? 'Экзаменационные вопросы' : 'İmtahan sualları';
+        const basePapers = state.papers.filter((p) => p.sector === state.sector);
 
         const filtered = basePapers.filter((p) => {
-          if (state.archiveFilters.year !== 'ALL' && String(p.year) !== String(state.archiveFilters.year)) {
-            return false;
-          }
-          if (state.archiveFilters.docType !== 'ALL' && p.docType !== state.archiveFilters.docType) {
-            return false;
-          }
           const q = state.archiveFilters.query.trim().toLowerCase();
-          if (q) {
-            const haystack = [
-              p.title || '',
-              String(p.year || ''),
-              p.examDate || '',
-              p.pdfName || ''
-            ]
-              .join(' ')
-              .toLowerCase();
-            if (!haystack.includes(q)) return false;
-          }
-          return true;
+          if (!q) return true;
+          const haystack = [p.title || '', p.pdfName || ''].join(' ').toLowerCase();
+          return haystack.includes(q);
         });
 
         container.innerHTML = `
           <div class="view-header">
             <div>
-              <span class="choice-tag highlight">${escapeHtml(SECTORS[state.sector].name)} · ${escapeHtml(gradeLabel)} · ${escapeHtml(groupLabel)}</span>
+              <span class="choice-tag highlight">${isRu ? 'АРХИВ' : 'ARXİV'}</span>
               <h2 class="view-title" style="margin-top:6px;">${escapeHtml(subjectLabel)}</h2>
               <p class="view-subtitle">
-                ${
-                  isRu
-                    ? `Показано <strong>${filtered.length}</strong> из <strong>${basePapers.length}</strong> материалов.`
-                    : `Ümumi <strong>${basePapers.length}</strong> materialdan <strong>${filtered.length}</strong> nəticə göstərilir.`
-                }
+                ${isRu
+                  ? `Показано <strong>${filtered.length}</strong> из <strong>${basePapers.length}</strong> материалов.`
+                  : `Ümumi <strong>${basePapers.length}</strong> materialdan <strong>${filtered.length}</strong> nəticə göstərilir.`}
               </p>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" id="jumpToSubjectNotesBtn">
-              ${isRu ? 'Конспекты по предмету' : 'Fənn üzrə qeydlər'}
-            </button>
           </div>
 
           <div class="filter-panel">
             <div class="filter-grid">
               <div class="field-group field-search">
-                <label class="field-label" for="archiveSearchInput">
-                  ${isRu ? 'Поиск (название, год, дата)' : 'Açar söz (başlıq, il, tarix)'}
-                </label>
+                <label class="field-label" for="archiveSearchInput">${isRu ? 'Поиск' : 'Axtarış'}</label>
                 <input
                   type="search"
                   id="archiveSearchInput"
                   class="input-control"
-                  placeholder="${isRu ? 'Например: 2025, 03-09, буклет...' : 'Məsələn: 2025, 03-09, kitabça...'}"
+                  placeholder="${isRu ? 'Введите ключевое слово...' : 'Açar söz daxil edin...'}"
                   value="${escapeHtml(state.archiveFilters.query)}"
                 />
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="archiveYearSelect">${isRu ? 'Год' : 'İl'}</label>
-                <select id="archiveYearSelect" class="select-control">
-                  <option value="ALL" ${state.archiveFilters.year === 'ALL' ? 'selected' : ''}>${isRu ? 'Все' : 'Hamısı'}</option>
-                  ${years.map((yr) => `<option value="${escapeHtml(yr)}" ${String(state.archiveFilters.year) === yr ? 'selected' : ''}>${escapeHtml(yr)}</option>`).join('')}
-                </select>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="archiveDocTypeSelect">${isRu ? 'Тип документа' : 'Sənəd növü'}</label>
-                <select id="archiveDocTypeSelect" class="select-control">
-                  <option value="ALL" ${state.archiveFilters.docType === 'ALL' ? 'selected' : ''}>${isRu ? 'Все' : 'Hamısı'}</option>
-                  <option value="BOOKLET" ${state.archiveFilters.docType === 'BOOKLET' ? 'selected' : ''}>${isRu ? 'Буклет вопросов' : 'Sual kitabçası'}</option>
-                  <option value="KEYS" ${state.archiveFilters.docType === 'KEYS' ? 'selected' : ''}>${isRu ? 'Ключ ответов' : 'Cavab açarı'}</option>
-                </select>
-              </div>
-
-              <div class="field-group">
-                <button type="button" class="btn btn-ghost" id="resetArchiveFiltersBtn">${isRu ? 'Сбросить' : 'Sıfırla'}</button>
               </div>
             </div>
           </div>
 
-          ${
-            filtered.length === 0
-              ? `
-                <div class="empty-state">
-                  <div class="empty-state-title">
-                    ${isRu ? 'Подходящие материалы не найдены' : 'Uyğun imtahan materialı tapılmadı'}
-                  </div>
-                  <p>
-                    ${
-                      isRu
-                        ? 'Измените параметры поиска или фильтров.'
-                        : 'Axtarış sözünü və ya filtrləri dəyişin.'
-                    }
-                  </p>
-                </div>
-              `
-              : `
-                <div class="papers-list">
-                  ${filtered
-                    .map((paper) => {
-                      const docBadgeClass = paper.docType === 'KEYS' ? 'badge-keys' : 'badge-booklet';
-                      const hasPdf = Boolean(paper.pdfUrl || paper.pdfDataUrl);
-                      return `
-                        <article class="paper-card">
-                          <div>
-                            <div class="paper-badges">
-                              <span class="badge badge-year">${escapeHtml(paper.year)}</span>
-                              <span class="badge ${docBadgeClass}">${escapeHtml(formatDocType(paper.docType, state.sector))}</span>
-                              ${
-                                hasPdf
-                                  ? '<span class="badge badge-pdf">PDF</span>'
-                                  : `<span class="badge badge-pdf">${isRu ? 'PDF не прикреплен' : 'PDF əlavə edilməyib'}</span>`
-                              }
-                            </div>
-                            <h3 class="paper-title">${escapeHtml(paper.title || subjectLabel)}</h3>
-                            <div class="paper-meta">
-                              ${
-                                paper.examDate
-                                  ? `<span>${isRu ? 'Дата' : 'Tarix'}: <strong>${escapeHtml(paper.examDate)}</strong></span>`
-                                  : ''
-                              }
-                              <span>${isRu ? 'Класс' : 'Sinif'}: <strong>${escapeHtml(gradeLabel)}</strong></span>
-                            </div>
-                          </div>
-
-                          <div class="paper-actions">
-                            <button type="button" class="btn btn-primary btn-sm" data-view-pdf="${escapeHtml(paper.id)}">
-                              ${isRu ? 'Смотреть PDF' : 'PDF-ə bax'}
-                            </button>
-                            ${
-                              hasPdf
-                                ? `<button type="button" class="btn btn-ghost btn-sm" data-download-pdf="${escapeHtml(paper.id)}">${isRu ? 'Скачать' : 'Yüklə'}</button>`
-                                : `<span style="font-size:12px;color:var(--text-muted);">${isRu ? 'Нет файла' : 'Fayl yoxdur'}</span>`
-                            }
-                          </div>
-                        </article>
-                      `;
-                    })
-                    .join('')}
-                </div>
-              `
-          }
+          ${filtered.length === 0
+            ? `<div class="empty-state">
+                <div class="empty-state-title">${isRu ? 'Материалы не найдены' : 'Material tapılmadı'}</div>
+                <p>${isRu ? 'Измените поисковый запрос.' : 'Axtarış sözünü dəyişin.'}</p>
+              </div>`
+            : `<div class="papers-list">
+                ${filtered.map((paper) => {
+                  const hasPdf = Boolean(paper.pdfUrl || paper.pdfDataUrl);
+                  return `
+                    <article class="paper-card">
+                      <div>
+                        <div class="paper-badges">
+                          ${hasPdf
+                            ? '<span class="badge badge-pdf">PDF</span>'
+                            : `<span class="badge badge-pdf">${isRu ? 'PDF не прикреплен' : 'PDF əlavə edilməyib'}</span>`}
+                        </div>
+                        <h3 class="paper-title">${escapeHtml(paper.title || subjectLabel)}</h3>
+                      </div>
+                      <div class="paper-actions">
+                        <button type="button" class="btn btn-primary btn-sm" data-view-pdf="${escapeHtml(paper.id)}">
+                          ${isRu ? 'Смотреть PDF' : 'PDF-ə bax'}
+                        </button>
+                        ${hasPdf
+                          ? `<button type="button" class="btn btn-ghost btn-sm" data-download-pdf="${escapeHtml(paper.id)}">${isRu ? 'Скачать' : 'Yüklə'}</button>`
+                          : `<span style="font-size:12px;color:var(--text-muted);">${isRu ? 'Нет файла' : 'Fayl yoxdur'}</span>`}
+                      </div>
+                    </article>`;
+                }).join('')}
+              </div>`}
         `;
 
         const searchInput = document.getElementById('archiveSearchInput');
@@ -2640,29 +2671,9 @@
           }
         });
 
-        document.getElementById('archiveYearSelect').addEventListener('change', (e) => {
-          state.archiveFilters.year = e.target.value;
-          renderArchiveView(container);
-        });
-
-        document.getElementById('archiveDocTypeSelect').addEventListener('change', (e) => {
-          state.archiveFilters.docType = e.target.value;
-          renderArchiveView(container);
-        });
-
-        document.getElementById('resetArchiveFiltersBtn').addEventListener('click', () => {
-          state.archiveFilters = { query: '', year: 'ALL', docType: 'ALL' };
-          renderArchiveView(container);
-        });
-
-        document.getElementById('jumpToSubjectNotesBtn').addEventListener('click', () => {
-          navigateTo('notes', { mode: 'notes' });
-        });
-
         container.querySelectorAll('[data-view-pdf]').forEach((btn) => {
           btn.addEventListener('click', () => openPdfModal(btn.getAttribute('data-view-pdf')));
         });
-
         container.querySelectorAll('[data-download-pdf]').forEach((btn) => {
           btn.addEventListener('click', () => downloadPaperPdf(btn.getAttribute('data-download-pdf')));
         });
@@ -2728,15 +2739,20 @@
                           : '';
                       return `
                         <article class="note-card">
-                          <div class="note-tags">
-                            <span class="badge badge-variant">${escapeHtml(gradeLabel)}</span>
-                            <span class="badge badge-year">${escapeHtml(groupLabel)}</span>
-                            <span class="badge badge-booklet">${escapeHtml(subjectLabel)}</span>
+                          <div class="note-content-clip">
+                            <div class="note-tags">
+                              <span class="badge badge-variant">${escapeHtml(gradeLabel)}</span>
+                              <span class="badge badge-year">${escapeHtml(groupLabel)}</span>
+                              <span class="badge badge-booklet">${escapeHtml(subjectLabel)}</span>
+                            </div>
+                            <h3 class="note-title">${escapeHtml(note.title)}</h3>
+                            <p class="note-body">${escapeHtml(note.summary)}</p>
+                            ${pointsHtml}
+                            ${imagesHtml}
                           </div>
-                          <h3 class="note-title">${escapeHtml(note.title)}</h3>
-                          <p class="note-body">${escapeHtml(note.summary)}</p>
-                          ${pointsHtml}
-                          ${imagesHtml}
+                          <button type="button" class="note-read-btn" data-read-note="${escapeHtml(note.id)}">
+                            ${isRu ? 'Читать полностью ↗' : 'Tam oxu ↗'}
+                          </button>
                         </article>
                       `;
                     })
@@ -2748,6 +2764,10 @@
 
         document.getElementById('jumpToSubjectArchiveBtn').addEventListener('click', () => {
           navigateTo('archive', { mode: 'questions' });
+        });
+        
+        container.querySelectorAll('[data-read-note]').forEach(btn => {
+          btn.addEventListener('click', () => openNoteModal(btn.getAttribute('data-read-note')));
         });
       }
 
@@ -2777,16 +2797,18 @@
         return `
           <div class="notes-grid">
             <article class="note-card fallback">
-              <div class="note-tags">
-                <span class="badge badge-variant">${isRu ? 'Стартовый конспект' : 'Başlanğıc Qeyd'}</span>
-                <span class="badge badge-year">${escapeHtml(gradeLabel)}</span>
-                <span class="badge badge-booklet">${escapeHtml(grpLabel)}</span>
+              <div class="note-content-clip" style="mask-image: none; -webkit-mask-image: none;">
+                <div class="note-tags">
+                  <span class="badge badge-variant">${isRu ? 'Стартовый конспект' : 'Başlanğıc Qeyd'}</span>
+                  <span class="badge badge-year">${escapeHtml(gradeLabel)}</span>
+                  <span class="badge badge-booklet">${escapeHtml(grpLabel)}</span>
+                </div>
+                <h3 class="note-title">${escapeHtml(title)}</h3>
+                <p class="note-body">${escapeHtml(summary)}</p>
+                <ul class="note-keypoints">
+                  ${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+                </ul>
               </div>
-              <h3 class="note-title">${escapeHtml(title)}</h3>
-              <p class="note-body">${escapeHtml(summary)}</p>
-              <ul class="note-keypoints">
-                ${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
-              </ul>
             </article>
           </div>
         `;
@@ -2861,38 +2883,22 @@
       }
 
       function renderBuiltInPreviewSheet(paper, isRu, reasonText) {
-        const subj = getSubjectById(paper.subjectId);
-        const gradeLabel = getGradeLabel(paper.grade, paper.sector);
-        const groupLabel = getGroupLabel(GROUPS[paper.groupId], paper.sector);
-        const subjectLabel = formatSubjectLabel(subj, paper.sector);
-        const docLabel = formatDocType(paper.docType, paper.sector);
-
         return `
           <div class="pdf-preview-sheet">
             <div class="pdf-preview-sheet-header">
               <span class="choice-tag highlight">${isRu ? 'ВСТРОЕННЫЙ ПРЕДПРОСМОТР // PDF' : 'DAXİLİ ÖN BAXIŞ // PDF'}</span>
-              <h4 style="font-size:18px;margin-top:10px;">${escapeHtml(paper.title || subjectLabel)}</h4>
-              ${
-                reasonText
-                  ? `<p style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">${escapeHtml(reasonText)}</p>`
-                  : ''
-              }
+              <h4 style="font-size:18px;margin-top:10px;">${escapeHtml(paper.title || (isRu ? 'Экзаменационный материал' : 'İmtahan materialı'))}</h4>
+              ${reasonText
+                ? `<p style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">${escapeHtml(reasonText)}</p>`
+                : ''}
             </div>
             <div class="pdf-preview-grid">
-              <div><strong>${isRu ? 'Сектор:' : 'Bölmə:'}</strong> ${escapeHtml(SECTORS[paper.sector]?.name || paper.sector)}</div>
-              <div><strong>${isRu ? 'Класс:' : 'Sinif:'}</strong> ${escapeHtml(gradeLabel)}</div>
-              <div><strong>${isRu ? 'Группа:' : 'Qrup:'}</strong> ${escapeHtml(groupLabel)}</div>
-              <div><strong>${isRu ? 'Предмет:' : 'Fənn:'}</strong> ${escapeHtml(subjectLabel)}</div>
-              <div><strong>${isRu ? 'Год:' : 'İl:'}</strong> ${escapeHtml(paper.year)}</div>
-              <div><strong>${isRu ? 'Тип:' : 'Növ:'}</strong> ${escapeHtml(docLabel)}</div>
               <div><strong>${isRu ? 'Файл:' : 'Fayl:'}</strong> ${escapeHtml(paper.pdfName || (isRu ? 'Не прикреплен' : 'Əlavə edilməyib'))}</div>
             </div>
             <p style="font-size:13.5px;color:var(--text-secondary);">
-              ${
-                isRu
-                  ? 'Вы можете открыть документ в новой вкладке или скачать его напрямую с помощью кнопок на панели выше.'
-                  : 'Sənədi yeni pəncərədə aça və ya yuxarı paneldəki düymə ilə birbaşa cihazınıza yükləyə bilərsiniz.'
-              }
+              ${isRu
+                ? 'Вы можете открыть документ в новой вкладке или скачать его напрямую с помощью кнопок на панели выше.'
+                : 'Sənədi yeni pəncərədə aça və ya yuxarı paneldəki düymə ilə birbaşa cihazınıza yükləyə bilərsiniz.'}
             </p>
           </div>
         `;
@@ -2979,9 +2985,7 @@
         activeModalPaper = paper;
         const renderToken = ++modalRenderToken;
 
-        const isRu = isRuSector(paper.sector);
-        const subj = getSubjectById(paper.subjectId);
-        const gradeLabel = getGradeLabel(paper.grade, paper.sector);
+        const isRu = isRuSector(state.sector);
         const backdrop = document.getElementById('pdfModalBackdrop');
         const titleEl = document.getElementById('pdfModalTitle');
         const subEl = document.getElementById('pdfModalSubtitle');
@@ -2995,8 +2999,8 @@
         closeBtn.textContent = isRu ? 'Закрыть ✕' : 'Bağla ✕';
         closeBtn.setAttribute('aria-label', isRu ? 'Закрыть' : 'Bağla');
 
-        titleEl.textContent = paper.title || formatSubjectLabel(subj, paper.sector);
-        subEl.textContent = `${gradeLabel} · ${paper.year} · ${formatDocType(paper.docType, paper.sector)}`;
+        titleEl.textContent = paper.title || (isRu ? 'Экзаменационный материал' : 'İmtahan materialı');
+        subEl.textContent = '';
 
         backdrop.classList.add('open');
 
@@ -3107,6 +3111,44 @@
         }
       }
 
+
+      function openNoteModal(noteId) {
+        const note = state.notes.find(n => n.id === noteId);
+        if (!note) return;
+        const isRu = isRuSector(note.sector);
+        
+        const grp = GROUPS[note.groupId];
+        const subj = getSubjectById(note.subjectId);
+        const gradeLabel = getGradeLabel(note.grade, note.sector);
+        const groupLabel = getGroupLabel(grp, note.sector);
+        const subjectLabel = formatSubjectLabel(subj, note.sector);
+
+        document.getElementById('noteModalTitle').textContent = note.title;
+        document.getElementById('noteModalSubtitle').textContent = `${gradeLabel} · ${groupLabel} · ${subjectLabel}`;
+        document.getElementById('noteCloseBtn').textContent = isRu ? 'Закрыть ✕' : 'Bağla ✕';
+
+        const pointsHtml = Array.isArray(note.keypoints) && note.keypoints.length > 0
+          ? `<ul class="note-keypoints" style="margin-top: 14px; font-size: 14.5px;">${note.keypoints.map(pt => `<li style="margin-bottom:8px;">${escapeHtml(pt)}</li>`).join('')}</ul>`
+          : '';
+        const imagesHtml = Array.isArray(note.imageUrls) && note.imageUrls.length > 0
+          ? `<div class="note-images" style="margin-top: 20px;">
+              ${note.imageUrls.map(url => `<a href="${escapeHtml(url)}" target="_blank"><img src="${escapeHtml(url)}" class="note-img" style="max-height: 400px; width: auto;" /></a>`).join('')}
+             </div>`
+          : '';
+
+        document.getElementById('noteModalBody').innerHTML = `
+          <p class="note-body" style="font-size: 15.5px; color: var(--text-primary); line-height: 1.6;">${escapeHtml(note.summary)}</p>
+          ${pointsHtml}
+          ${imagesHtml}
+        `;
+
+        document.getElementById('noteModalBackdrop').classList.add('open');
+      }
+
+      function closeNoteModal() {
+        document.getElementById('noteModalBackdrop').classList.remove('open');
+      }
+
       function bindGlobalEvents() {
         document.getElementById('brandHomeBtn').addEventListener('click', () => {
           navigateTo('home', { sector: null, mode: null, grade: null, groupId: null, subjectId: null });
@@ -3122,6 +3164,11 @@
           if (e.target === e.currentTarget) {
             closePdfModal();
           }
+        });
+        
+        document.getElementById('noteCloseBtn').addEventListener('click', closeNoteModal);
+        document.getElementById('noteModalBackdrop').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeNoteModal();
         });
 
         document.getElementById('pdfOpenTabBtn').addEventListener('click', () => {
@@ -3149,6 +3196,7 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closePdfModal();
+            closeNoteModal();
           }
         });
       }
