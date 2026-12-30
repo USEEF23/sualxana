@@ -1995,17 +1995,17 @@
       }
 
       function mapDbNote(row) {
-        return normalizeNoteRecord({
+        const filename = row.storage_path
+          ? row.storage_path.split('/').pop()
+          : `${row.id}.pdf`;
+        return {
           id: row.id,
-          sector: row.sector,
-          grade: String(row.grade),
-          groupId: row.group_key,
-          subjectId: row.subject,
+          sector: row.sector || null,
           title: row.title || '',
-          summary: row.summary || '',
-          keypoints: Array.isArray(row.keypoints) ? row.keypoints : [],
-          imageUrls: Array.isArray(row.image_urls) ? row.image_urls : []
-        });
+          pdfUrl: row.pdf_url || '',
+          pdfDataUrl: '',
+          pdfName: filename
+        };
       }
 
       async function loadStateFromDatabase() {
@@ -2218,7 +2218,7 @@
             renderArchiveView(container);
             break;
           case 'notes':
-            renderNotesView(container);
+            renderArchiveView(container);
             break;
           default:
             renderHomeView(container);
@@ -2377,7 +2377,7 @@
         });
 
         document.getElementById('chooseModeNotesBtn').addEventListener('click', () => {
-          navigateTo('grades', { mode: 'notes', grade: null, groupId: null, subjectId: null });
+          navigateTo('archive', { mode: 'notes', grade: null, groupId: null, subjectId: null });
         });
       }
 
@@ -2591,8 +2591,15 @@
 
       function renderArchiveView(container) {
         const isRu = isRuSector(state.sector);
-        const subjectLabel = isRu ? 'Экзаменационные вопросы' : 'İmtahan sualları';
-        const basePapers = state.papers.filter((p) => p.sector === state.sector);
+        const isNotesMode = state.mode === 'notes';
+        const subjectLabel = isNotesMode
+          ? (isRu ? 'Учебные материалы' : 'Qeydlər')
+          : (isRu ? 'Экзаменационные вопросы' : 'İmtahan sualları');
+        const viewButtonLabel = isNotesMode
+          ? (isRu ? 'Открыть PDF' : 'PDF-ə bax')
+          : (isRu ? 'Смотреть PDF' : 'PDF-ə bax');
+        const basePapers = (isNotesMode ? state.notes : state.papers)
+          .filter((p) => p.sector === state.sector);
 
         const filtered = basePapers.filter((p) => {
           const q = state.archiveFilters.query.trim().toLowerCase();
@@ -2649,7 +2656,7 @@
                       </div>
                       <div class="paper-actions">
                         <button type="button" class="btn btn-primary btn-sm" data-view-pdf="${escapeHtml(paper.id)}">
-                          ${isRu ? 'Смотреть PDF' : 'PDF-ə bax'}
+                          ${viewButtonLabel}
                         </button>
                         ${hasPdf
                           ? `<button type="button" class="btn btn-ghost btn-sm" data-download-pdf="${escapeHtml(paper.id)}">${isRu ? 'Скачать' : 'Yüklə'}</button>`
@@ -2672,7 +2679,14 @@
         });
 
         container.querySelectorAll('[data-view-pdf]').forEach((btn) => {
-          btn.addEventListener('click', () => openPdfModal(btn.getAttribute('data-view-pdf')));
+          btn.addEventListener('click', () => {
+            const itemId = btn.getAttribute('data-view-pdf');
+            const sourceItems = isNotesMode ? state.notes : state.papers;
+            const item = sourceItems.find((entry) => entry.id === itemId);
+            if (!item) return;
+            const fileUrl = item.pdfUrl || item.pdfDataUrl;
+            if (fileUrl) window.open(fileUrl, '_blank', 'noopener,noreferrer');
+          });
         });
         container.querySelectorAll('[data-download-pdf]').forEach((btn) => {
           btn.addEventListener('click', () => downloadPaperPdf(btn.getAttribute('data-download-pdf')));
@@ -2980,7 +2994,8 @@
       }
 
       async function openPdfModal(paperId) {
-        const paper = state.papers.find((p) => p.id === paperId);
+        const sourceItems = state.mode === 'notes' ? state.notes : state.papers;
+        const paper = sourceItems.find((p) => p.id === paperId);
         if (!paper) return;
         activeModalPaper = paper;
         const renderToken = ++modalRenderToken;
@@ -3082,7 +3097,8 @@
       }
 
       function downloadPaperPdf(paperId) {
-        const paper = state.papers.find((p) => p.id === paperId) || activeModalPaper;
+        const sourceItems = state.mode === 'notes' ? state.notes : state.papers;
+        const paper = sourceItems.find((p) => p.id === paperId) || activeModalPaper;
         if (!paper || (!paper.pdfUrl && !paper.pdfDataUrl)) {
           showToast('PDF fayl tapılmadı / PDF-файл не найден.');
           return;
